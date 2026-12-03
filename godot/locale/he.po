@@ -292,3 +292,7 @@ msgstr "אפשר לבחור מתקן באמצעות המקשים F1 עד F4."
 
 msgid "Enter a valid price with at most two decimal places."
 msgstr "יש להזין מחיר תקין עם עד שתי ספרות אחרי הנקודה."
+
+#, python-format
+msgid "Net profit $%s / $%s"
+msgstr "רווח נקי %s דולר מתוך %s דולר"

@@ -292,3 +292,7 @@ msgstr "Клавиши F1–F4 выбирают предприятие."
 
 msgid "Enter a valid price with at most two decimal places."
 msgstr "Введите допустимую цену с точностью до двух знаков после запятой."
+
+#, python-format
+msgid "Net profit $%s / $%s"
+msgstr "Чистая прибыль $%s из $%s"

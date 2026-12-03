@@ -25,6 +25,7 @@ var facility_picker: OptionButton
 var shipment_picker: OptionButton
 var shipment_note: Label
 var summary: Label
+var profit_summary: Label
 var stock_note: Label
 var operations_note: Label
 var status_text: Label
@@ -87,6 +88,7 @@ func _build_ui() -> void:
 	_button(header, tr("Save"), _save)
 	_button(header, tr("Load"), _load)
 	summary = _label(content, "", 16)
+	profit_summary = _label(content, "", 16)
 	status_text = _label(content, "", 16)
 	status_text.hide()
 	navigation = HBoxContainer.new()
@@ -305,6 +307,8 @@ func _refresh() -> void:
 	var company: Dictionary = snapshot.companies[0]
 	summary.text = tr("Tick %s · Cash $%s · Chairs sold %s") % [
 		str(snapshot.tick), _dollar_amount(company.cash), str(snapshot.retail_sales)]
+	profit_summary.text = tr("Net profit $%s / $%s") % [
+		_dollar_amount(company.cash_change), _dollar_amount(snapshot.profit_target)]
 	var ended: bool = snapshot.outcome != 0
 	if ended:
 		playing = false

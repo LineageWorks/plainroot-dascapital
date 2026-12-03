@@ -292,3 +292,7 @@ msgstr "اضغط مفاتيح F1 إلى F4 لاختيار منشأة."
 
 msgid "Enter a valid price with at most two decimal places."
 msgstr "أدخل سعرًا صالحًا بما لا يزيد على منزلتين عشريتين."
+
+#, python-format
+msgid "Net profit $%s / $%s"
+msgstr "صافي الربح %s دولار من %s دولار"

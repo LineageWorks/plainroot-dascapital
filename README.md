@@ -28,7 +28,9 @@ uses the pinned Linux Godot editor, export template, and C++ bindings.
   the cargo and expected arrival tick.
 - Enter the store's chair price in dollars. The simulation, CLI commands, and
   save files store whole cents. For example, 1000 cents is $10.00. The company
-  starts with $500.00 and wins after earning $10,000.00 in net profit.
+  starts with $50,000 and wins after earning $500,000 in net profit. The HUD
+  shows both accumulated profit and its target. Loading a save restores that
+  run’s original target.
 - To switch chair recipes during production,
   stop the line, let the current batch finish, choose a recipe, and restart
   the line.

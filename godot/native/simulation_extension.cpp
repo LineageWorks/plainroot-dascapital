@@ -146,6 +146,7 @@ public:
         frame["retail_sales"] = simulation_.stats().units_sold_b2c;
         frame["cents_per_dollar"] = sim::kCentsPerDollar;
         frame["max_price"] = sim::kMaxMarketPrice;
+        frame["profit_target"] = simulation_.profit_target();
 
         Array companies;
         for (const auto& [id, company] : simulation_.companies()) {

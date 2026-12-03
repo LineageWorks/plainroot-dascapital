@@ -292,3 +292,7 @@ msgstr "Wähle einen Betrieb mit F1 bis F4."
 
 msgid "Enter a valid price with at most two decimal places."
 msgstr "Gib einen gültigen Preis mit höchstens zwei Nachkommastellen ein."
+
+#, python-format
+msgid "Net profit $%s / $%s"
+msgstr "Nettogewinn %s $ von %s $"
