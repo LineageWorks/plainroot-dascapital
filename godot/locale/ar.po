@@ -1,0 +1,291 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: DasCapital 0.1.0\n"
+"PO-Revision-Date: 2026-12-03 00:00+0000\n"
+"Last-Translator: Lineage Works\n"
+"Language-Team: ar\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#, python-format
+msgid "%d in transit"
+msgstr "الشحنات في الطريق: %d"
+
+#, python-format
+msgid "%s · %s/%s space used · %s reserved"
+msgstr "%s · المساحة المستخدمة %s/%s · المحجوزة %s"
+
+#, python-format
+msgid "%s · completes at tick %s"
+msgstr "%s · يكتمل عند الخطوة %s"
+
+#, python-format
+msgid "%s × %s"
+msgstr "%s × %s"
+
+#, python-format
+msgid "%s × %s · arrives at tick %s"
+msgstr "%s × %s · يصل عند الخطوة %s"
+
+#, python-format
+msgid "%s — %s"
+msgstr "%s — %s"
+
+#, python-format
+msgid "%s → %s"
+msgstr "%s ← %s"
+
+msgid "All shipments"
+msgstr "جميع الشحنات"
+
+msgid "Chair factory"
+msgstr "مصنع الكراسي"
+
+msgid "Could not load the save."
+msgstr "تعذّر تحميل اللعبة المحفوظة."
+
+msgid "Could not save the game."
+msgstr "تعذّر حفظ اللعبة."
+
+msgid "DasCapital"
+msgstr "DasCapital"
+
+msgid "Empty"
+msgstr "فارغ"
+
+msgid "Facility"
+msgstr "المنشأة"
+
+msgid "Follow shipment"
+msgstr "تتبّع الشحنة"
+
+msgid "Furniture store"
+msgstr "متجر الأثاث"
+
+msgid "Game loaded."
+msgstr "تم تحميل اللعبة."
+
+msgid "Game saved."
+msgstr "تم حفظ اللعبة."
+
+msgid "Inspector"
+msgstr "التفاصيل"
+
+msgid "Inventory"
+msgstr "المخزون"
+
+msgid "Load"
+msgstr "تحميل"
+
+msgid "Map"
+msgstr "الخريطة"
+
+msgid "Operations"
+msgstr "العمليات"
+
+msgid "Pause"
+msgstr "إيقاف مؤقت"
+
+msgid "Price updated."
+msgstr "تم تحديث السعر."
+
+msgid "Production recipe"
+msgstr "وصفة الإنتاج"
+
+msgid "Profit target met."
+msgstr "تم بلوغ هدف الربح."
+
+msgid "Recipe updated."
+msgstr "تم تحديث الوصفة."
+
+msgid "Regional market"
+msgstr "السوق الإقليمية"
+
+msgid "Run"
+msgstr "تشغيل"
+
+msgid "Save"
+msgstr "حفظ"
+
+msgid "Set price"
+msgstr "تحديد السعر"
+
+msgid "Set recipe"
+msgstr "تعيين الوصفة"
+
+msgid "Shipments"
+msgstr "الشحنات"
+
+msgid "Simulation speed"
+msgstr "سرعة المحاكاة"
+
+msgid "Start line"
+msgstr "تشغيل خط الإنتاج"
+
+msgid "Step"
+msgstr "خطوة واحدة"
+
+msgid "Stop line"
+msgstr "إيقاف خط الإنتاج"
+
+msgid "Stop the line and let the current batch finish."
+msgstr "أوقف خط الإنتاج وانتظر اكتمال الدفعة الحالية."
+
+msgid "Textile mill"
+msgstr "مصنع النسيج"
+
+msgid "The company could not cover an expense."
+msgstr "تعذّر على الشركة تغطية أحد المصروفات."
+
+msgid "The price could not be changed."
+msgstr "تعذّر تغيير السعر."
+
+#, python-format
+msgid "Tick %s · Cash $%s · Chairs sold %s"
+msgstr "الخطوة %s · السيولة %s دولار · الكراسي المباعة %s"
+
+msgid "Timber works"
+msgstr "منشرة الأخشاب"
+
+msgid "Unit price"
+msgstr "سعر الوحدة"
+
+msgid "Beam storage"
+msgstr "مخزن العوارض"
+
+msgid "Log storage"
+msgstr "مخزن الجذوع"
+
+msgid "Buy logs"
+msgstr "شراء الجذوع"
+
+msgid "Beam production"
+msgstr "إنتاج العوارض"
+
+msgid "Wholesale beams"
+msgstr "بيع العوارض بالجملة"
+
+msgid "Send beams to Factory C"
+msgstr "إرسال العوارض إلى مصنع الكراسي"
+
+msgid "Textile storage"
+msgstr "مخزن النسيج"
+
+msgid "Cotton storage"
+msgstr "مخزن القطن"
+
+msgid "Buy cotton"
+msgstr "شراء القطن"
+
+msgid "Textile production"
+msgstr "إنتاج النسيج"
+
+msgid "Send textile to Factory C"
+msgstr "إرسال النسيج إلى مصنع الكراسي"
+
+msgid "Factory C inventory"
+msgstr "مخزون مصنع الكراسي"
+
+msgid "Chair production"
+msgstr "إنتاج الكراسي"
+
+msgid "Supply Downtown Furniture Store"
+msgstr "توريد الكراسي إلى متجر الأثاث"
+
+msgid "Retail chair inventory"
+msgstr "مخزون كراسي المتجر"
+
+msgid "Local chair sales"
+msgstr "بيع الكراسي بالتجزئة"
+
+msgid "Saw beams"
+msgstr "نشر العوارض"
+
+msgid "Weave textile"
+msgstr "نسج القماش"
+
+msgid "Assemble chair"
+msgstr "تجميع كرسي قياسي"
+
+msgid "Bulk-cut boards"
+msgstr "نشر الألواح على دفعات"
+
+msgid "Rapid-cut boards"
+msgstr "نشر الألواح سريعًا"
+
+msgid "Economy chair"
+msgstr "كرسي اقتصادي"
+
+msgid "Express chair"
+msgstr "كرسي سريع التجميع"
+
+msgid "Logs"
+msgstr "جذوع"
+
+msgid "Boards"
+msgstr "ألواح"
+
+msgid "Beams"
+msgstr "عوارض"
+
+msgid "Cotton"
+msgstr "قطن"
+
+msgid "Textile"
+msgstr "نسيج"
+
+msgid "Chairs"
+msgstr "كراسٍ"
+
+msgid "Milk"
+msgstr "حليب"
+
+msgid "Frozen fish"
+msgstr "سمك مجمّد"
+
+msgid "Ready"
+msgstr "جاهز"
+
+msgid "Disabled"
+msgstr "متوقف"
+
+msgid "Active batch"
+msgstr "دفعة قيد الإنتاج"
+
+msgid "Missing input"
+msgstr "المواد اللازمة غير متوفرة"
+
+msgid "Output storage full"
+msgstr "مخزن المنتجات ممتلئ"
+
+msgid "Insufficient cash"
+msgstr "السيولة غير كافية"
+
+msgid "Cost overflow"
+msgstr "تعذّر حساب التكلفة"
+
+msgid "No demand"
+msgstr "لا يوجد طلب"
+
+msgid "Missing stock"
+msgstr "المخزون غير متوفر"
+
+msgid "Waiting for delivery"
+msgstr "بانتظار الشحنة"
+
+msgid "Target stock reached"
+msgstr "تم بلوغ مستوى المخزون المستهدف"
+
+msgid "Destination storage full"
+msgstr "مخزن الوجهة ممتلئ"
+
+msgid "Throughput limit"
+msgstr "تم بلوغ حدّ المناولة"
+
+msgid "Unknown"
+msgstr "غير معروف"
+
+msgid "Press F1 through F4 to select a facility."
+msgstr "اضغط مفاتيح F1 إلى F4 لاختيار منشأة."

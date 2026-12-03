@@ -1,0 +1,291 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: DasCapital 0.1.0\n"
+"PO-Revision-Date: 2026-12-03 00:00+0000\n"
+"Last-Translator: Lineage Works\n"
+"Language-Team: de\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#, python-format
+msgid "%d in transit"
+msgstr "%d unterwegs"
+
+#, python-format
+msgid "%s · %s/%s space used · %s reserved"
+msgstr "%s · %s/%s belegt · %s reserviert"
+
+#, python-format
+msgid "%s · completes at tick %s"
+msgstr "%s · fertig bei Schritt %s"
+
+#, python-format
+msgid "%s × %s"
+msgstr "%s × %s"
+
+#, python-format
+msgid "%s × %s · arrives at tick %s"
+msgstr "%s × %s · Ankunft bei Schritt %s"
+
+#, python-format
+msgid "%s — %s"
+msgstr "%s — %s"
+
+#, python-format
+msgid "%s → %s"
+msgstr "%s → %s"
+
+msgid "All shipments"
+msgstr "Alle Lieferungen"
+
+msgid "Chair factory"
+msgstr "Stuhlfabrik"
+
+msgid "Could not load the save."
+msgstr "Spielstand konnte nicht geladen werden."
+
+msgid "Could not save the game."
+msgstr "Spielstand konnte nicht gespeichert werden."
+
+msgid "DasCapital"
+msgstr "DasCapital"
+
+msgid "Empty"
+msgstr "Leer"
+
+msgid "Facility"
+msgstr "Betrieb"
+
+msgid "Follow shipment"
+msgstr "Lieferung verfolgen"
+
+msgid "Furniture store"
+msgstr "Möbelhaus"
+
+msgid "Game loaded."
+msgstr "Spielstand geladen."
+
+msgid "Game saved."
+msgstr "Spielstand gespeichert."
+
+msgid "Inspector"
+msgstr "Betriebsdetails"
+
+msgid "Inventory"
+msgstr "Lager"
+
+msgid "Load"
+msgstr "Laden"
+
+msgid "Map"
+msgstr "Karte"
+
+msgid "Operations"
+msgstr "Betriebsvorgänge"
+
+msgid "Pause"
+msgstr "Pause"
+
+msgid "Price updated."
+msgstr "Preis aktualisiert."
+
+msgid "Production recipe"
+msgstr "Fertigungsverfahren"
+
+msgid "Profit target met."
+msgstr "Gewinnziel erreicht."
+
+msgid "Recipe updated."
+msgstr "Fertigungsverfahren aktualisiert."
+
+msgid "Regional market"
+msgstr "Regionalmarkt"
+
+msgid "Run"
+msgstr "Start"
+
+msgid "Save"
+msgstr "Speichern"
+
+msgid "Set price"
+msgstr "Preis festlegen"
+
+msgid "Set recipe"
+msgstr "Verfahren wählen"
+
+msgid "Shipments"
+msgstr "Lieferungen"
+
+msgid "Simulation speed"
+msgstr "Simulationsgeschwindigkeit"
+
+msgid "Start line"
+msgstr "Produktion starten"
+
+msgid "Step"
+msgstr "Ein Schritt"
+
+msgid "Stop line"
+msgstr "Produktion anhalten"
+
+msgid "Stop the line and let the current batch finish."
+msgstr "Halte die Produktion an und warte auf das laufende Los."
+
+msgid "Textile mill"
+msgstr "Textilfabrik"
+
+msgid "The company could not cover an expense."
+msgstr "Das Unternehmen konnte eine Ausgabe nicht decken."
+
+msgid "The price could not be changed."
+msgstr "Der Preis konnte nicht geändert werden."
+
+#, python-format
+msgid "Tick %s · Cash $%s · Chairs sold %s"
+msgstr "Schritt %s · Kasse %s $ · Verkaufte Stühle %s"
+
+msgid "Timber works"
+msgstr "Sägewerk"
+
+msgid "Unit price"
+msgstr "Stückpreis"
+
+msgid "Beam storage"
+msgstr "Balkenlager"
+
+msgid "Log storage"
+msgstr "Stammlager"
+
+msgid "Buy logs"
+msgstr "Stämme einkaufen"
+
+msgid "Beam production"
+msgstr "Balkenfertigung"
+
+msgid "Wholesale beams"
+msgstr "Balkengroßhandel"
+
+msgid "Send beams to Factory C"
+msgstr "Balken an Stuhlfabrik liefern"
+
+msgid "Textile storage"
+msgstr "Textillager"
+
+msgid "Cotton storage"
+msgstr "Baumwolllager"
+
+msgid "Buy cotton"
+msgstr "Baumwolle einkaufen"
+
+msgid "Textile production"
+msgstr "Textilfertigung"
+
+msgid "Send textile to Factory C"
+msgstr "Textilien an Stuhlfabrik liefern"
+
+msgid "Factory C inventory"
+msgstr "Lager der Stuhlfabrik"
+
+msgid "Chair production"
+msgstr "Stuhlfertigung"
+
+msgid "Supply Downtown Furniture Store"
+msgstr "Möbelhaus beliefern"
+
+msgid "Retail chair inventory"
+msgstr "Stuhlbestand des Möbelhauses"
+
+msgid "Local chair sales"
+msgstr "Stuhlverkauf"
+
+msgid "Saw beams"
+msgstr "Balken sägen"
+
+msgid "Weave textile"
+msgstr "Textilien weben"
+
+msgid "Assemble chair"
+msgstr "Standardstuhl montieren"
+
+msgid "Bulk-cut boards"
+msgstr "Bretter in Serie sägen"
+
+msgid "Rapid-cut boards"
+msgstr "Bretter schnell sägen"
+
+msgid "Economy chair"
+msgstr "Sparstuhl"
+
+msgid "Express chair"
+msgstr "Expressstuhl"
+
+msgid "Logs"
+msgstr "Baumstämme"
+
+msgid "Boards"
+msgstr "Bretter"
+
+msgid "Beams"
+msgstr "Balken"
+
+msgid "Cotton"
+msgstr "Baumwolle"
+
+msgid "Textile"
+msgstr "Textilien"
+
+msgid "Chairs"
+msgstr "Stühle"
+
+msgid "Milk"
+msgstr "Milch"
+
+msgid "Frozen fish"
+msgstr "Tiefkühlfisch"
+
+msgid "Ready"
+msgstr "Bereit"
+
+msgid "Disabled"
+msgstr "Angehalten"
+
+msgid "Active batch"
+msgstr "Fertigung läuft"
+
+msgid "Missing input"
+msgstr "Einsatzmaterial fehlt"
+
+msgid "Output storage full"
+msgstr "Produktlager voll"
+
+msgid "Insufficient cash"
+msgstr "Zu wenig Bargeld"
+
+msgid "Cost overflow"
+msgstr "Kosten nicht darstellbar"
+
+msgid "No demand"
+msgstr "Keine Nachfrage"
+
+msgid "Missing stock"
+msgstr "Kein Lagerbestand"
+
+msgid "Waiting for delivery"
+msgstr "Wartet auf Lieferung"
+
+msgid "Target stock reached"
+msgstr "Zielbestand erreicht"
+
+msgid "Destination storage full"
+msgstr "Ziellager voll"
+
+msgid "Throughput limit"
+msgstr "Durchsatzgrenze erreicht"
+
+msgid "Unknown"
+msgstr "Unbekannt"
+
+msgid "Press F1 through F4 to select a facility."
+msgstr "Wähle einen Betrieb mit F1 bis F4."

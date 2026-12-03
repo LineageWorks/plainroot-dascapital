@@ -1,0 +1,21 @@
+config_version=5
+
+[application]
+config/name="DasCapital"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="plainroot/games/dascapital"
+config/features=PackedStringArray("4.8", "GL Compatibility")
+run/main_scene="res://main.tscn"
+
+[display]
+display_server/driver.linuxbsd="wayland"
+window/size/viewport_width=1366
+window/size/viewport_height=768
+window/size/window_width_override=1200
+window/size/window_height_override=760
+
+[internationalization]
+locale/translations=PackedStringArray("res://locale/de.po", "res://locale/ru.po", "res://locale/ar.po", "res://locale/he.po")
+
+[rendering]
+renderer/rendering_method="gl_compatibility"

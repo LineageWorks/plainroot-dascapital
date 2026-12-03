@@ -1,0 +1,154 @@
+extends SceneTree
+
+const WORKBENCH := preload("res://main.tscn")
+const Region := preload("res://region.gd")
+
+var failures := 0
+
+
+func _initialize() -> void:
+	call_deferred("_exercise")
+
+
+func _exercise() -> void:
+	root.size = Vector2i(1366, 768)
+	var app := WORKBENCH.instantiate()
+	root.add_child(app)
+	await process_frame
+	var expected_locale := TranslationServer.get_locale().get_slice("_", 0)
+	_check(app.is_layout_rtl() == (expected_locale in ["ar", "he"]), "locale determines HUD direction")
+	var translations := {"de": "Sägewerk", "ru": "Лесопилка", "ar": "منشرة الأخشاب", "he": "מנסרה"}
+	_check(app._facility_name(1) == translations.get(expected_locale, "Timber works"), "localized facility names")
+	_check(app.snapshot.factories.size() == 4 and app.map.markers.size() == 4, "four facilities share stable simulation IDs")
+	_check(app.map.camera.projection == Camera3D.PROJECTION_ORTHOGONAL, "3D region uses an orthographic camera")
+	_check(app.facility_picker.focus_mode != Control.FOCUS_NONE, "keyboard facility selector is focusable")
+
+	var market_point: Vector2 = app.map.camera.unproject_position(Region.SITES[4] + Vector3(0, 2, 0))
+	var press := InputEventMouseButton.new()
+	press.button_index = MOUSE_BUTTON_LEFT
+	press.position = app.map.get_global_transform() * market_point
+	press.global_position = press.position
+	press.pressed = true
+	root.push_input(press, true)
+	var release := press.duplicate() as InputEventMouseButton
+	release.pressed = false
+	root.push_input(release, true)
+	await physics_frame
+	await physics_frame
+	await process_frame
+	_check(app.facility_id == 4, "pointer ray selects the furniture store")
+
+	app.facility_picker.grab_focus()
+	_check(root.gui_get_focus_owner() == app.facility_picker, "facility selector can receive keyboard focus")
+	_key(root, KEY_F3)
+	await process_frame
+	_check(app.facility_id == 3, "keyboard selects the chair factory inspector")
+	var simulation: DasCapitalSimulation = app.simulation
+	var trace := PackedStringArray()
+	_check(simulation.advance(101) == 0 and simulation.snapshot().tick == 0, "adapter rejects oversized jumps")
+	_check(app.recipe_picker.item_count == 3, "chair line has three compatible recipes")
+	app.recipe_picker.select(1)
+	trace.append("recipe %d %d" % [app.recipe_module, app.recipe_picker.get_selected_id()])
+	app.recipe_apply.pressed.emit()
+	_check(app.operations_note.text.length() > 0, "chair factory exposes operation status")
+
+	app.facility_picker.item_selected.emit(3)
+	app.price_field.value = 125
+	trace.append("price %d chairs 125" % app.price_module)
+	app.price_apply.pressed.emit()
+	_check(app._facility().modules[1].offers[0].price == 125, "price change reaches the core")
+	app.step_button.pressed.emit()
+	trace.append("tick 1")
+	_check(app.snapshot.tick == 1 and not app.snapshot.shipments.is_empty(), "step dispatches incoming shipments")
+	_check(app.map.vehicles.size() == app.snapshot.shipments.size(), "in-transit goods appear in the 3D map")
+	app.shipment_picker.select(1)
+	app.shipment_picker.item_selected.emit(1)
+	_check(app.map.focused_shipment > 0 and app.map.route.get_child_count() > 0 and
+		not app.shipment_note.text.is_empty(), "follow shipment shows a route and its arrival")
+	var before_save := simulation.state_hash()
+	app._save()
+	_check(FileAccess.file_exists(app.SAVE_PATH), "save is written to a local profile")
+	var saved := FileAccess.get_file_as_string(app.SAVE_PATH)
+	_check(saved.begins_with("CAPITALISM_SIM_SAVE"), "Godot writes the shared simulation format")
+	simulation.advance(100)
+	app._load()
+	_check(simulation.state_hash() == before_save and app.snapshot.shipments.size() > 0,
+		"loading resumes the same shipment state")
+	_check(not simulation.load_state("invalid save") and simulation.state_hash() == before_save,
+		"invalid saves leave the current state intact")
+	simulation.advance(99)
+	trace.append("tick 99")
+	app._refresh()
+	_check(app.snapshot.retail_sales > 0, "the furniture store sells chairs")
+	_compare_cli(trace, simulation.state_hash())
+
+	app.run_button.pressed.emit()
+	_check(app.playing, "run starts the clock")
+	app.speed_picker.select(2)
+	app.speed_picker.item_selected.emit(2)
+	_check(app.tick_rate == 4, "4× speed changes the simulation rate")
+	await create_timer(0.24).timeout
+	_check(simulation.snapshot().tick > 100, "the selected speed advances the clock")
+	app.run_button.pressed.emit()
+	var paused_at: int = simulation.snapshot().tick
+	await create_timer(0.16).timeout
+	_check(not app.playing and simulation.snapshot().tick == paused_at, "pause stops the clock")
+	for viewport_size in [Vector2(390, 844), Vector2(768, 1024), Vector2(1366, 768)]:
+		root.size = Vector2i(viewport_size)
+		await process_frame
+		await process_frame
+		_check(app.size.is_equal_approx(viewport_size), "game follows the window's logical dimensions")
+		_check(app.navigation.visible == (viewport_size.x < app.WIDE_WIDTH), "HUD reflows for %s" % viewport_size)
+		var margin: MarginContainer = app.base.get_parent().get_child(1)
+		_check(margin.get_combined_minimum_size().x <= viewport_size.x, "HUD fits %s" % viewport_size)
+		if app.navigation.visible:
+			app._show_compact(false)
+			_check(app.map.visible and not app.inspector.visible, "compact map can be shown solo")
+			app._show_compact(true)
+			_check(app.inspector.visible and not app.map.visible, "compact inspector is reachable")
+	for dark in [false, true]:
+		var tokens: Dictionary = app.theme_source.get_tokens(dark)
+		app._apply_theme(tokens)
+		_check(app.base.color == tokens.surface, "workbench uses Plainroot semantic surfaces")
+	var image_path := OS.get_environment("DASCAPITAL_SMOKE_SCREENSHOT")
+	if not image_path.is_empty():
+		await RenderingServer.frame_post_draw
+		_check(root.get_texture().get_image().save_png(image_path) == OK, "capture the rendered workbench")
+	if failures == 0:
+		print("DasCapital smoke passed (%s)." % expected_locale)
+	quit(1 if failures else 0)
+
+
+func _compare_cli(commands: PackedStringArray, expected: String) -> void:
+	var cli := OS.get_environment("DASCAPITAL_SMOKE_CLI")
+	if cli.is_empty():
+		return
+	var process := OS.execute_with_pipe(cli, ["--jsonl"], true)
+	_check(process.has("stdio"), "CLI replay starts")
+	if not process.has("stdio"):
+		return
+	var stream: FileAccess = process.stdio
+	_check(stream.store_string("\n".join(commands) + "\nstatus\n/quit\n"), "CLI receives the same commands")
+	for command in commands:
+		var response: Variant = JSON.parse_string(stream.get_line())
+		_check(response is Dictionary and response.get("ok", false), "CLI accepts " + command)
+	var report: Variant = JSON.parse_string(stream.get_line())
+	_check(report is Dictionary and report.get("ok", false) and report.get("state_hash") == expected,
+		"CLI and Godot replay hashes match")
+	stream.close()
+
+
+func _key(view: Viewport, code: Key) -> void:
+	var press := InputEventKey.new()
+	press.keycode = code
+	press.pressed = true
+	view.push_input(press, true)
+	var release := press.duplicate() as InputEventKey
+	release.pressed = false
+	view.push_input(release, true)
+
+
+func _check(condition: bool, problem: String) -> void:
+	if not condition:
+		printerr("DasCapital smoke: ", problem)
+		failures += 1

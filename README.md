@@ -1,0 +1,39 @@
+# DasCapital
+
+DasCapital is a 3D production and market game. The first playable scenario
+connects a timber works, textile mill, chair factory, and furniture store.
+The separate [CapitalismGameCore](../CapitalismGameCore/README.md) checkout owns
+the deterministic simulation, its CLI, and the source timber model.
+
+Run these commands from the Games root with the pinned submodules initialized
+and the sibling Plainroot API built.
+
+```sh
+just run-dascapital
+just --set locale he run-dascapital
+just test-dascapital
+just stage-dascapital
+```
+
+The staged executable is `.stage/usr/bin/plainroot-dascapital`. The workspace
+uses the pinned Linux Godot editor, export template, and C++ bindings.
+
+## Play the furniture scenario
+
+- Select a building on the map or in the facility picker. F1 through F4 open
+  the timber works, textile mill, chair factory, and furniture store.
+- Start the clock or advance one tick at a time. The inventory and operations
+  panels show stock, reservations, and active production.
+- Choose a shipment to highlight its truck and route. The inspector shows
+  the cargo and expected arrival tick.
+- Change the store's chair price. To switch chair recipes during production,
+  stop the line, let the current batch finish, choose a recipe, and restart
+  the line.
+- **Save** writes the local furniture slot. **Load** opens it paused and
+  restores in-progress production and shipments.
+
+The Godot adapter accepts typed actions and makes copies of the data the UI
+displays. Godot owns the map, animation, and HUD. The simulation owns time,
+inventory, decisions, and the save format. The workbench follows the Plainroot
+system theme and uses the game's English, German, Russian, Arabic, and Hebrew
+catalogs. Game speed is stored separately from the saved simulation.
