@@ -32,7 +32,7 @@ var run_button: Button
 var step_button: Button
 var speed_picker: OptionButton
 var trade_group: VBoxContainer
-var price_field: SpinBox
+var price_field: LineEdit
 var price_apply: Button
 var price_module := 0
 var price_product := 0
@@ -129,14 +129,15 @@ func _build_inspector() -> void:
 	operations_note = _label(details, "", 16)
 	trade_group = VBoxContainer.new()
 	details.add_child(trade_group)
-	_label(trade_group, tr("Unit price"), 16)
+	var price_label := tr("Unit price ($)")
+	_label(trade_group, price_label, 16)
 	var trade_row := HFlowContainer.new()
 	trade_group.add_child(trade_row)
-	price_field = SpinBox.new()
-	price_field.custom_minimum_size = Vector2(100, 40)
-	price_field.min_value = 0
-	price_field.max_value = 1000000000
-	price_field.get_line_edit().accessibility_name = tr("Unit price")
+	price_field = LineEdit.new()
+	price_field.custom_minimum_size = Vector2(120, 40)
+	price_field.max_length = 16
+	price_field.accessibility_name = price_label
+	price_field.text_submitted.connect(func(_amount: String) -> void: _apply_price())
 	trade_row.add_child(price_field)
 	price_apply = _button(trade_row, tr("Set price"), _apply_price, true)
 	recipe_row = HFlowContainer.new()
@@ -202,7 +203,7 @@ func _configure_facility() -> void:
 			var offer: Dictionary = module.offers[0]
 			price_module = module.id
 			price_product = offer.product
-			price_field.value = offer.price
+			price_field.text = _dollar_amount(offer.price)
 		if module.recipe > 0:
 			var active := _recipe(module.recipe)
 			for recipe in snapshot.recipes:
@@ -219,11 +220,47 @@ func _configure_facility() -> void:
 
 
 func _apply_price() -> void:
-	if simulation.set_price(price_module, price_product, int(price_field.value)):
+	var cents := _price_cents(price_field.text)
+	if cents < 0:
+		_status(tr("Enter a valid price with at most two decimal places."))
+		return
+	if simulation.set_price(price_module, price_product, cents):
+		price_field.text = _dollar_amount(cents)
 		_status(tr("Price updated."))
 		_refresh()
 	else:
 		_status(tr("The price could not be changed."))
+
+
+func _dollar_amount(cents: int) -> String:
+	var units: int = snapshot.cents_per_dollar
+	@warning_ignore("integer_division")
+	var amount := "%s%d.%02d" % ["-" if cents < 0 else "", absi(cents / units), absi(cents % units)]
+	var locale := TranslationServer.get_locale()
+	if locale.get_slice("_", 0) in ["de", "ru"]:
+		amount = amount.replace(".", ",")
+	return TextServerManager.get_primary_interface().format_number(amount, locale)
+
+
+func _price_cents(amount: String) -> int:
+	var locale := TranslationServer.get_locale()
+	var normalized := TextServerManager.get_primary_interface().parse_number(amount.strip_edges(), locale)
+	var parts := normalized.replace(",", ".").split(".")
+	if parts.size() > 2 or not parts[0].is_valid_int() or parts[0].begins_with("-") or parts[0].begins_with("+"):
+		return -1
+	var units: int = snapshot.cents_per_dollar
+	var dollars := parts[0].to_int()
+	@warning_ignore("integer_division")
+	var max_dollars: int = snapshot.max_price / units
+	if dollars > max_dollars:
+		return -1
+	var cents := dollars * units
+	if parts.size() == 2:
+		var fraction := parts[1]
+		if fraction.length() > 2 or not fraction.is_valid_int() or fraction.begins_with("+") or fraction.begins_with("-"):
+			return -1
+		cents += fraction.to_int() * (10 if fraction.length() == 1 else 1)
+	return cents if cents <= snapshot.max_price else -1
 
 
 func _apply_recipe() -> void:
@@ -267,7 +304,7 @@ func _refresh() -> void:
 	snapshot = simulation.snapshot()
 	var company: Dictionary = snapshot.companies[0]
 	summary.text = tr("Tick %s · Cash $%s · Chairs sold %s") % [
-		str(snapshot.tick), str(company.cash), str(snapshot.retail_sales)]
+		str(snapshot.tick), _dollar_amount(company.cash), str(snapshot.retail_sales)]
 	var ended: bool = snapshot.outcome != 0
 	if ended:
 		playing = false

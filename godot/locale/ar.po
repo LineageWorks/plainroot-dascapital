@@ -149,8 +149,8 @@ msgstr "الخطوة %s · السيولة %s دولار · الكراسي الم
 msgid "Timber works"
 msgstr "منشرة الأخشاب"
 
-msgid "Unit price"
-msgstr "سعر الوحدة"
+msgid "Unit price ($)"
+msgstr "سعر الوحدة (دولار)"
 
 msgid "Beam storage"
 msgstr "مخزن العوارض"
@@ -289,3 +289,6 @@ msgstr "غير معروف"
 
 msgid "Press F1 through F4 to select a facility."
 msgstr "اضغط مفاتيح F1 إلى F4 لاختيار منشأة."
+
+msgid "Enter a valid price with at most two decimal places."
+msgstr "أدخل سعرًا صالحًا بما لا يزيد على منزلتين عشريتين."

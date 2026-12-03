@@ -144,6 +144,8 @@ public:
         frame["tick"] = static_cast<int64_t>(simulation_.tick());
         frame["outcome"] = static_cast<int>(simulation_.outcome());
         frame["retail_sales"] = simulation_.stats().units_sold_b2c;
+        frame["cents_per_dollar"] = sim::kCentsPerDollar;
+        frame["max_price"] = sim::kMaxMarketPrice;
 
         Array companies;
         for (const auto& [id, company] : simulation_.companies()) {

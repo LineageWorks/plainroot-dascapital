@@ -149,8 +149,8 @@ msgstr "Такт %s · Средства $%s · Стульев продано %s"
 msgid "Timber works"
 msgstr "Лесопилка"
 
-msgid "Unit price"
-msgstr "Цена за единицу"
+msgid "Unit price ($)"
+msgstr "Цена за единицу ($)"
 
 msgid "Beam storage"
 msgstr "Склад балок"
@@ -289,3 +289,6 @@ msgstr "Неизвестно"
 
 msgid "Press F1 through F4 to select a facility."
 msgstr "Клавиши F1–F4 выбирают предприятие."
+
+msgid "Enter a valid price with at most two decimal places."
+msgstr "Введите допустимую цену с точностью до двух знаков после запятой."

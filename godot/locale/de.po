@@ -149,8 +149,8 @@ msgstr "Schritt %s · Kasse %s $ · Verkaufte Stühle %s"
 msgid "Timber works"
 msgstr "Sägewerk"
 
-msgid "Unit price"
-msgstr "Stückpreis"
+msgid "Unit price ($)"
+msgstr "Stückpreis ($)"
 
 msgid "Beam storage"
 msgstr "Balkenlager"
@@ -289,3 +289,6 @@ msgstr "Unbekannt"
 
 msgid "Press F1 through F4 to select a facility."
 msgstr "Wähle einen Betrieb mit F1 bis F4."
+
+msgid "Enter a valid price with at most two decimal places."
+msgstr "Gib einen gültigen Preis mit höchstens zwei Nachkommastellen ein."

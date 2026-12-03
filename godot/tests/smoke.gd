@@ -53,10 +53,21 @@ func _exercise() -> void:
 	_check(app.operations_note.text.length() > 0, "chair factory exposes operation status")
 
 	app.facility_picker.item_selected.emit(3)
-	app.price_field.value = 125
-	trace.append("price %d chairs 125" % app.price_module)
+	var default_prices := {"de": "1,20", "ru": "1,20", "ar": "١٫٢٠"}
+	_check(app.price_field.text == default_prices.get(expected_locale, "1.20"), "120 raw cents displays as $1.20")
+	var initial_cash := {"de": "500,00", "ru": "500,00", "ar": "٥٠٠٫٠٠"}
+	_check(app.summary.text.contains(initial_cash.get(expected_locale, "500.00")), "initial cash displays in dollars")
+	_check(app._price_cents("10.00") == 1000 and app._price_cents("0.1") == 10, "dollars convert to whole cents")
+	_check(app._price_cents("10000000.01") == -1, "prices above the simulation limit are rejected")
+	var previous_price_hash := simulation.state_hash()
+	app.price_field.text = "1.255"
 	app.price_apply.pressed.emit()
-	_check(app._facility().modules[1].offers[0].price == 125, "price change reaches the core")
+	_check(simulation.state_hash() == previous_price_hash, "subcent prices leave the core unchanged")
+	var edited_prices := {"de": "1,25", "ru": "1,25", "ar": "١٫٢٥"}
+	app.price_field.text = edited_prices.get(expected_locale, "1.25")
+	trace.append("price %d chairs 125" % app.price_module)
+	app.price_field.text_submitted.emit(app.price_field.text)
+	_check(app._facility().modules[1].offers[0].price == 125, "entering $1.25 commits 125 cents to the core")
 	app.step_button.pressed.emit()
 	trace.append("tick 1")
 	_check(app.snapshot.tick == 1 and not app.snapshot.shipments.is_empty(), "step dispatches incoming shipments")
