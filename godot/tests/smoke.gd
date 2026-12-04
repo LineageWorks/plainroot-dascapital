@@ -59,8 +59,8 @@ func _exercise() -> void:
 	_check(app.price_field.text == default_prices.get(expected_locale, "1.20"), "120 raw cents displays as $1.20")
 	var initial_cash := {"de": "50000,00", "ru": "50000,00", "ar": "٥٠٠٠٠٫٠٠"}
 	_check(app.summary.text.contains(initial_cash.get(expected_locale, "50000.00")), "initial cash displays $50,000")
-	var goal := {"de": "500000,00", "ru": "500000,00", "ar": "٥٠٠٠٠٠٫٠٠"}
-	_check(app.profit_summary.text.contains(goal.get(expected_locale, "500000.00")), "HUD displays the $500,000 goal")
+	var goal := {"de": "1000000,00", "ru": "1000000,00", "ar": "١٠٠٠٠٠٠٫٠٠"}
+	_check(app.profit_summary.text.contains(goal.get(expected_locale, "1000000.00")), "HUD displays the $1,000,000 goal")
 	_check(app._price_cents("10.00") == 1000 and app._price_cents("0.1") == 10, "dollars convert to whole cents")
 	_check(app._price_cents("10000000.01") == -1, "prices above the simulation limit are rejected")
 	var previous_price_hash := simulation.state_hash()
@@ -88,7 +88,7 @@ func _exercise() -> void:
 	simulation.advance(100)
 	app._load()
 	_check(simulation.state_hash() == before_save and app.snapshot.shipments.size() > 0
-		and app.snapshot.profit_target == 50000000, "loading resumes shipments and preserves the profit target")
+		and app.snapshot.profit_target == 100000000, "loading resumes shipments and preserves the profit target")
 	_check(not simulation.load_state("invalid save") and simulation.state_hash() == before_save,
 		"invalid saves leave the current state intact")
 	simulation.advance(99)
