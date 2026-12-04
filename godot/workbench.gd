@@ -35,12 +35,19 @@ var status_text: Label
 var run_button: Button
 var step_button: Button
 var speed_picker: OptionButton
+var expand_button: Button
+var expand_dialog: ConfirmationDialog
+var construction_details: Label
+var construction_recipe: OptionButton
+var table_button: Button
 var trade_group: VBoxContainer
+var offer_picker: OptionButton
 var price_field: LineEdit
 var price_apply: Button
 var price_module := 0
 var price_product := 0
 var recipe_row: HFlowContainer
+var line_picker: OptionButton
 var recipe_picker: OptionButton
 var recipe_apply: Button
 var line_toggle: Button
@@ -57,8 +64,6 @@ func _ready() -> void:
 	portal_dark = _prefers_dark()
 	_apply_theme(theme_source.get_system_tokens(portal_dark))
 	_refresh()
-	_add_facility_choices()
-	_configure_facility()
 	resized.connect(_reflow)
 	_reflow()
 
@@ -100,6 +105,8 @@ func _build_ui() -> void:
 	header.add_child(speed_picker)
 	_button(header, tr("Save"), _save)
 	_button(header, tr("Load"), _load)
+	expand_button = _button(header, tr("Expand"), _show_expansion)
+	_build_expansion_dialog()
 	summary = _label(content, "", 16)
 	profit_summary = _label(content, "", 16)
 	status_text = _label(content, "", 16)
@@ -120,6 +127,34 @@ func _build_ui() -> void:
 	_build_inspector()
 
 
+func _build_expansion_dialog() -> void:
+	expand_dialog = ConfirmationDialog.new()
+	expand_dialog.title = tr("Open a chair factory")
+	expand_dialog.accessibility_name = expand_dialog.title
+	expand_dialog.borderless = true
+	expand_dialog.unresizable = true
+	expand_dialog.wrap_controls = false
+	expand_dialog.ok_button_text = tr("Build")
+	expand_dialog.cancel_button_text = tr("Cancel")
+	expand_dialog.confirmed.connect(_build_factory)
+	add_child(expand_dialog)
+	expand_dialog.get_ok_button().theme_type_variation = &"PrimaryButton"
+	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.follow_focus = true
+	expand_dialog.add_child(scroll)
+	var details := VBoxContainer.new()
+	details.size_flags_horizontal = SIZE_EXPAND_FILL
+	scroll.add_child(details)
+	_label(details, expand_dialog.title, 21)
+	_label(details, tr("Build a two-line chair factory and a store serving the same regional market."), 16)
+	construction_details = _label(details, "", 16)
+	construction_recipe = OptionButton.new()
+	construction_recipe.accessibility_name = tr("Production recipe")
+	construction_recipe.custom_minimum_size.y = 40
+	details.add_child(construction_recipe)
+
+
 func _build_inspector() -> void:
 	inspector = PanelContainer.new()
 	deck.add_child(inspector)
@@ -133,7 +168,7 @@ func _build_inspector() -> void:
 	_label(details, tr("Facility"), 19)
 	facility_picker = OptionButton.new()
 	facility_picker.accessibility_name = tr("Facility")
-	facility_picker.tooltip_text = tr("Press F1 through F4 to select a facility.")
+	facility_picker.tooltip_text = tr("Press F1 through F6 to select an open facility.")
 	facility_picker.custom_minimum_size.y = 40
 	facility_picker.item_selected.connect(func(index: int) -> void:
 		_select_facility(facility_picker.get_item_id(index)))
@@ -144,6 +179,11 @@ func _build_inspector() -> void:
 	operations_note = _label(details, "", 16)
 	trade_group = VBoxContainer.new()
 	details.add_child(trade_group)
+	offer_picker = OptionButton.new()
+	offer_picker.accessibility_name = tr("Product to price")
+	offer_picker.custom_minimum_size.y = 40
+	offer_picker.item_selected.connect(_choose_offer)
+	trade_group.add_child(offer_picker)
 	var price_label := tr("Unit price ($)")
 	_label(trade_group, price_label, 16)
 	var trade_row := HFlowContainer.new()
@@ -155,6 +195,13 @@ func _build_inspector() -> void:
 	price_field.text_submitted.connect(func(_amount: String) -> void: _apply_price())
 	trade_row.add_child(price_field)
 	price_apply = _button(trade_row, tr("Set price"), _apply_price, true)
+	table_button = _button(details, tr("Add table line"), _add_table_line)
+	table_button.tooltip_text = tr("Tables use beams from this factory and sell at the downtown store.")
+	line_picker = OptionButton.new()
+	line_picker.accessibility_name = tr("Production line")
+	line_picker.custom_minimum_size.y = 40
+	line_picker.item_selected.connect(_choose_line)
+	details.add_child(line_picker)
 	recipe_row = HFlowContainer.new()
 	details.add_child(recipe_row)
 	recipe_picker = OptionButton.new()
@@ -187,16 +234,23 @@ func _reflow() -> void:
 	inspector.size_flags_horizontal = SIZE_SHRINK_END if wide else SIZE_EXPAND_FILL
 
 
-func _add_facility_choices() -> void:
+func _sync_facility_choices() -> void:
 	facility_picker.clear()
+	var captions := {}
 	for facility: Dictionary in snapshot.factories:
 		var caption := _facility_name(facility.id)
 		facility_picker.add_item(caption, facility.id)
-		map.set_facility_label(facility.id, caption)
+		captions[facility.id] = caption
+	if not captions.has(facility_id):
+		facility_id = snapshot.factories[0].id
+	facility_picker.select(facility_picker.get_item_index(facility_id))
+	map.sync_facilities(captions)
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.echo and event.keycode in [KEY_F1, KEY_F2, KEY_F3, KEY_F4]:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode >= KEY_F1 and event.keycode <= KEY_F6:
+		if facility_picker.get_item_index(event.keycode - KEY_F1 + 1) < 0:
+			return
 		_select_facility(event.keycode - KEY_F1 + 1)
 		get_viewport().set_input_as_handled()
 
@@ -209,29 +263,97 @@ func _select_facility(id: int) -> void:
 		_show_compact(true)
 
 
-func _configure_facility() -> void:
+func _configure_facility(preferred_line := 0) -> void:
 	price_module = 0
 	recipe_module = 0
+	offer_picker.clear()
+	line_picker.clear()
+	for module: Dictionary in _facility().modules:
+		for offer: Dictionary in module.offers:
+			offer_picker.add_item(tr(offer.name))
+			offer_picker.set_item_metadata(offer_picker.item_count - 1, [module.id, offer.product])
+		if module.recipe > 0 and facility_id in [3, 5]:
+			line_picker.add_item(tr(module.name), module.id)
+	trade_group.visible = offer_picker.item_count > 0
+	offer_picker.visible = offer_picker.item_count > 1
+	if trade_group.visible:
+		offer_picker.select(0)
+		_choose_offer(0)
+	recipe_row.visible = line_picker.item_count > 0
+	line_picker.visible = line_picker.item_count > 1
+	if recipe_row.visible:
+		var index := maxi(0, line_picker.get_item_index(preferred_line))
+		line_picker.select(index)
+		_choose_line(index)
+	_refresh_inspector()
+
+
+func _choose_offer(index: int) -> void:
+	var choice: Array = offer_picker.get_item_metadata(index)
+	price_module = choice[0]
+	price_product = choice[1]
+	for module: Dictionary in _facility().modules:
+		if module.id == price_module:
+			for offer: Dictionary in module.offers:
+				if offer.product == price_product:
+					price_field.text = _dollar_amount(offer.price)
+					return
+
+
+func _choose_line(index: int) -> void:
+	recipe_module = line_picker.get_item_id(index)
 	recipe_picker.clear()
 	for module: Dictionary in _facility().modules:
-		if price_module == 0 and not module.offers.is_empty():
-			var offer: Dictionary = module.offers[0]
-			price_module = module.id
-			price_product = offer.product
-			price_field.text = _dollar_amount(offer.price)
-		if module.recipe > 0:
+		if module.id == recipe_module:
 			var active := _recipe(module.recipe)
 			for recipe in snapshot.recipes:
 				if recipe.products == active.products:
 					recipe_picker.add_item(tr(recipe.name), recipe.id)
-			if recipe_picker.item_count > 1:
-				recipe_module = module.id
-				recipe_picker.select(recipe_picker.get_item_index(module.recipe))
-				break
-			recipe_picker.clear()
-	trade_group.visible = price_module > 0
-	recipe_row.visible = recipe_module > 0
+			recipe_picker.select(recipe_picker.get_item_index(module.recipe))
+			break
+	recipe_picker.visible = recipe_picker.item_count > 1
+	recipe_apply.visible = recipe_picker.visible
 	_refresh_inspector()
+
+
+func _show_expansion() -> void:
+	construction_recipe.clear()
+	for recipe: Dictionary in snapshot.recipes:
+		if recipe.makes_chairs:
+			construction_recipe.add_item(tr(recipe.name), recipe.id)
+	_update_expansion_quote()
+	expand_dialog.popup_centered(Vector2i(mini(int(size.x) - 32, 470), 320))
+	construction_recipe.grab_focus()
+
+
+func _update_expansion_quote() -> void:
+	var remaining: int = snapshot.companies[0].cash - snapshot.construction_cost
+	construction_details.text = tr("Construction $%s · Cash after construction $%s") % [
+		_dollar_amount(snapshot.construction_cost), _dollar_amount(remaining)]
+	var reserve: int = snapshot.minimum_cash_reserve
+	if remaining < reserve:
+		construction_details.text += "\n" + tr("Keep at least $%s in cash to build.") % _dollar_amount(reserve)
+	expand_dialog.get_ok_button().disabled = remaining < reserve or expand_button.disabled
+
+
+func _build_factory() -> void:
+	var id := simulation.build_chair_factory(construction_recipe.get_selected_id())
+	if id <= 0:
+		_status(tr("The factory could not be built."))
+		return
+	_refresh()
+	_select_facility(id)
+	_status(tr("The new chair factory and store are open."))
+
+
+func _add_table_line() -> void:
+	var line := simulation.add_table_line()
+	if line <= 0:
+		_status(tr("The table line could not be added."))
+		return
+	_refresh()
+	_configure_facility(line)
+	_status(tr("The table line is open. Set its selling price at the downtown store."))
 
 
 func _apply_price() -> void:
@@ -312,13 +434,20 @@ func _facility_name(id: int) -> String:
 		2: return tr("Textile mill")
 		3: return tr("Chair factory")
 		4: return tr("Furniture store")
+		5: return tr("Second chair factory")
+		6: return tr("Second furniture store")
 	return ""
 
 
 func _refresh() -> void:
 	snapshot = simulation.snapshot()
+	if facility_picker.item_count != snapshot.factories.size():
+		_sync_facility_choices()
+		_configure_facility()
 	var company: Dictionary = snapshot.companies[0]
-	summary.text = tr("Tick %s · Cash $%s · Chairs sold %s") % [
+	var summary_format := tr("Tick %s · Cash $%s · Furniture sold %s") if snapshot.tables_available \
+		else tr("Tick %s · Cash $%s · Chairs sold %s")
+	summary.text = summary_format % [
 		str(snapshot.tick), _dollar_amount(company.cash), str(snapshot.retail_sales)]
 	profit_summary.text = tr("Net profit $%s / $%s") % [
 		_dollar_amount(company.cash_change), _dollar_amount(snapshot.profit_target)]
@@ -328,6 +457,10 @@ func _refresh() -> void:
 		_status(tr("Profit target met.") if snapshot.outcome == 1 else tr("The company could not cover an expense."))
 	run_button.disabled = ended
 	step_button.disabled = ended
+	expand_button.visible = snapshot.expansion_site_empty
+	expand_button.disabled = ended or not expand_button.visible
+	if expand_dialog.visible:
+		_update_expansion_quote()
 	run_button.text = tr("Pause") if playing else tr("Run")
 	_refresh_inspector()
 	map.show_shipments(snapshot.shipments)
@@ -337,6 +470,8 @@ func _refresh() -> void:
 func _refresh_inspector() -> void:
 	if snapshot.is_empty():
 		return
+	table_button.visible = facility_id == 3 and not snapshot.tables_available
+	table_button.disabled = snapshot.outcome != 0
 	var groups := PackedStringArray()
 	var operations := PackedStringArray()
 	for module: Dictionary in _facility().modules:
@@ -449,6 +584,7 @@ func _load() -> void:
 		_status(tr("Could not load the save."))
 		return
 	playing = false
+	expand_dialog.hide()
 	accumulated = 0.0
 	_refresh()
 	_configure_facility()
@@ -490,12 +626,16 @@ func _apply_theme(tokens: Dictionary) -> void:
 	ui.set_color("caret_color", "LineEdit", tokens.on_surface)
 	for kind in ["VBoxContainer", "HBoxContainer", "BoxContainer"]:
 		ui.set_constant("separation", kind, tokens.space_3)
+	ui.set_stylebox("panel", "AcceptDialog", _style(tokens.surface_container_high, tokens.outline_variant, 16, tokens.space_3))
+	ui.set_constant("buttons_separation", "AcceptDialog", tokens.space_3)
+	ui.set_constant("buttons_min_height", "AcceptDialog", 40)
 	for edge in ["left", "right", "top", "bottom"]:
 		ui.set_constant("margin_" + edge, "MarginContainer", tokens.space_3)
 	base.color = tokens.surface
 	hud_emblem.texture = DARK_EMBLEM if tokens.dark else LIGHT_EMBLEM
 	map.set_accent(tokens.primary)
 	theme = ui
+	expand_dialog.theme = ui
 
 
 func _style(fill: Color, outline: Color, radius: int, spacing: int) -> StyleBoxFlat:

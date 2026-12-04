@@ -23,7 +23,8 @@ uses the pinned Linux Godot editor, export template, and C++ bindings.
 ## Play the furniture scenario
 
 - Select a building on the map or in the facility picker. F1 through F4 open
-  the timber works, textile mill, chair factory, and furniture store.
+  the starting facilities. F5 and F6 select the expansion factory and store
+  once they open.
 - Start the clock or advance one tick at a time. The inventory and operations
   panels show stock, reservations, and active production.
 - Choose a shipment to highlight its truck and route. The inspector shows
@@ -36,6 +37,14 @@ uses the pinned Linux Godot editor, export template, and C++ bindings.
 - To switch chair recipes during production,
   stop the line, let the current batch finish, choose a recipe, and restart
   the line.
+- **Expand** quotes construction and remaining cash for a second chair factory
+  and store. Choose a chair recipe and build on the designated plots. The
+  factory has two independently managed lines and buys its inputs from the
+  market. Both stores compete for the same regional chair demand.
+- In the original chair factory, choose **Add table line** to use a spare
+  production cell. Tables consume two beams per batch and share the existing
+  delivery to the downtown furniture store. Select chairs or tables in that
+  store to set each selling price separately.
 - **Save** writes the local furniture slot. **Load** opens it paused and
   restores in-progress production and shipments.
 

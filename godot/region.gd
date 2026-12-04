@@ -9,17 +9,24 @@ const SITES := {
 	2: Vector3(13, 0, -10),
 	3: Vector3(-13, 0, 10),
 	4: Vector3(13, 0, 10),
+	5: Vector3(39, 0, 10),
+	6: Vector3(39, 0, -10),
 }
 const MARKET := Vector3(-25, 0, 0)
 const LAWN := Color(0.32, 0.39, 0.30)
 const ASPHALT := Color(0.19, 0.23, 0.25)
 const CONCRETE := Color(0.57, 0.56, 0.50)
 const WALL := Color(0.74, 0.72, 0.63)
-const ROOFS := {2: Color(0.21, 0.41, 0.40), 3: Color(0.23, 0.34, 0.51), 4: Color(0.60, 0.27, 0.18)}
+const ROOFS := {
+	2: Color(0.21, 0.41, 0.40), 3: Color(0.23, 0.34, 0.51), 4: Color(0.60, 0.27, 0.18),
+	5: Color(0.23, 0.34, 0.51), 6: Color(0.60, 0.27, 0.18),
+}
 
 var viewport: SubViewport
 var stage: Node3D
 var camera: Camera3D
+var buildings: Dictionary = {}
+var vacant_labels: Dictionary = {}
 var markers: Dictionary = {}
 var lamps: Dictionary = {}
 var site_labels: Dictionary = {}
@@ -60,8 +67,8 @@ func _ready() -> void:
 	_build_sites()
 	camera = Camera3D.new()
 	stage.add_child(camera)
-	camera.position = Vector3(38, 42, 58)
-	camera.look_at(Vector3(0, 0, 0))
+	camera.position = Vector3(51, 42, 58)
+	camera.look_at(Vector3(13, 0, 0))
 	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
 	camera.current = true
 	resized.connect(_fit_camera)
@@ -70,52 +77,23 @@ func _ready() -> void:
 
 func _fit_camera() -> void:
 	if camera != null:
-		camera.size = maxf(51.0, 63.0 * size.y / maxf(size.x, 1.0))
+		camera.size = maxf(57.0, 91.0 * size.y / maxf(size.x, 1.0))
 
 
 func _build_sites() -> void:
-	_box(stage, Vector3(0, -0.65, 0), Vector3(55, 1, 47), LAWN)
-	_box(stage, Vector3(0, -0.12, 0), Vector3(54, 0.14, 4.2), ASPHALT)
-	_box(stage, Vector3(23, -0.115, 0), Vector3(4.2, 0.14, 39), ASPHALT)
-	for x in range(-24, 25, 4):
+	_box(stage, Vector3(13, -0.65, 0), Vector3(81, 1, 47), LAWN)
+	_box(stage, Vector3(13, -0.12, 0), Vector3(80, 0.14, 4.2), ASPHALT)
+	_box(stage, Vector3(49, -0.115, 0), Vector3(4.2, 0.14, 39), ASPHALT)
+	for x in range(-24, 51, 4):
 		_box(stage, Vector3(x, -0.041, 0), Vector3(1.4, 0.007, 0.12), Color(0.82, 0.80, 0.69))
 	for id: int in SITES:
-		var site := Node3D.new()
-		site.position = SITES[id]
-		stage.add_child(site)
-		_box(site, Vector3(0, -0.15, 0), Vector3(17.2, 0.20, 14.3), CONCRETE)
-		var marker := Node3D.new()
-		site.add_child(marker)
-		for side in [-1, 1]:
-			var upright := _box(marker, Vector3(side * 8.6, 0.02, 0), Vector3(0.24, 0.05, 14.5), Color.WHITE)
-			var edge := _box(marker, Vector3(0, 0.02, side * 7.2), Vector3(17.4, 0.05, 0.24), Color.WHITE)
-			upright.material_override = landmark_material
-			edge.material_override = landmark_material
-		marker.hide()
-		markers[id] = marker
-		if id == 1:
-			site.add_child(TIMBER.instantiate())
-		else:
-			_build_shell(site, id)
-		var loading_light := _box(site, Vector3(6.45, 2.6, 5.05), Vector3(0.5, 0.32, 0.18), Color.WHITE)
-		lamps[id] = loading_light
-		var caption := Label3D.new()
-		caption.position.y = 6.25
-		caption.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-		caption.font_size = 24
-		caption.pixel_size = 0.050
-		caption.outline_size = 8
-		site.add_child(caption)
-		site_labels[id] = caption
-		var body := StaticBody3D.new()
-		body.set_meta("facility", id)
-		body.position.y = 2.35
-		var shape := CollisionShape3D.new()
-		shape.shape = BoxShape3D.new()
-		shape.shape.size = Vector3(14.5, 5.7, 10.5)
-		body.add_child(shape)
-		site.add_child(body)
-	for corner: Vector2 in [Vector2(-23, -17), Vector2(22, -20), Vector2(-24, 16), Vector2(23, 19)]:
+		_box(stage, SITES[id] + Vector3(0, -0.15, 0), Vector3(17.2, 0.20, 14.3), CONCRETE)
+	for id in [5, 6]:
+		var lot := Node3D.new()
+		lot.position = SITES[id]
+		stage.add_child(lot)
+		vacant_labels[id] = _site_caption(lot, 1.0, tr("Expansion site"))
+	for corner: Vector2 in [Vector2(-23, -17), Vector2(48, -20), Vector2(-24, 16), Vector2(49, 19)]:
 		var tree := Node3D.new()
 		tree.position = Vector3(corner.x, 0, corner.y)
 		stage.add_child(tree)
@@ -132,10 +110,53 @@ func _build_sites() -> void:
 		tree.add_child(crown)
 
 
+func _site_caption(parent: Node3D, height: float, text: String) -> Label3D:
+	var label := Label3D.new()
+	label.position.y = height
+	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	label.font_size = 24
+	label.pixel_size = 0.050
+	label.outline_size = 8
+	label.text = text
+	parent.add_child(label)
+	return label
+
+
+func _build_site(id: int, caption: String) -> void:
+	var site := Node3D.new()
+	site.position = SITES[id]
+	stage.add_child(site)
+	buildings[id] = site
+	var marker := Node3D.new()
+	site.add_child(marker)
+	for side in [-1, 1]:
+		var upright := _box(marker, Vector3(side * 8.6, 0.02, 0), Vector3(0.24, 0.05, 14.5), Color.WHITE)
+		var edge := _box(marker, Vector3(0, 0.02, side * 7.2), Vector3(17.4, 0.05, 0.24), Color.WHITE)
+		upright.material_override = landmark_material
+		edge.material_override = landmark_material
+	marker.hide()
+	markers[id] = marker
+	if id == 1:
+		site.add_child(TIMBER.instantiate())
+	else:
+		_build_shell(site, id)
+	var loading_light := _box(site, Vector3(6.45, 2.6, 5.05), Vector3(0.5, 0.32, 0.18), Color.WHITE)
+	lamps[id] = loading_light
+	site_labels[id] = _site_caption(site, 6.25, caption)
+	var body := StaticBody3D.new()
+	body.set_meta("facility", id)
+	body.position.y = 2.35
+	var shape := CollisionShape3D.new()
+	shape.shape = BoxShape3D.new()
+	shape.shape.size = Vector3(14.5, 5.7, 10.5)
+	body.add_child(shape)
+	site.add_child(body)
+
+
 func _build_shell(site: Node3D, id: int) -> void:
 	_box(site, Vector3(0, 1.85, 0), Vector3(14, 3.7, 10), WALL)
 	_box(site, Vector3(0, 3.8, 0), Vector3(14.6, 0.45, 10.6), ROOFS[id])
-	if id == 4:
+	if id in [4, 6]:
 		_box(site, Vector3(0, 2.65, 5.65), Vector3(14.7, 0.3, 1.7), ROOFS[id])
 		for index in [-1, 0, 1]:
 			_box(site, Vector3(index * 3.7, 1.15, 5.03), Vector3(3.1, 1.8, 0.11), Color(0.22, 0.37, 0.40))
@@ -164,8 +185,21 @@ func _physics_process(_delta: float) -> void:
 		facility_picked.emit(hit.collider.get_meta("facility"))
 
 
-func set_facility_label(id: int, caption: String) -> void:
-	site_labels[id].text = caption
+func sync_facilities(captions: Dictionary) -> void:
+	for id: int in buildings.keys():
+		if not captions.has(id):
+			stage.remove_child(buildings[id])
+			buildings[id].queue_free()
+			buildings.erase(id)
+			markers.erase(id)
+			lamps.erase(id)
+			site_labels.erase(id)
+	for id: int in captions:
+		if not buildings.has(id):
+			_build_site(id, captions[id])
+	for id: int in vacant_labels:
+		vacant_labels[id].visible = not captions.has(id)
+	focus_shipment(0)
 
 
 func show_facility(id: int, circuits: Array) -> void:

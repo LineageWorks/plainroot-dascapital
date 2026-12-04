@@ -287,12 +287,111 @@ msgstr "Предел пропускной способности"
 msgid "Unknown"
 msgstr "Неизвестно"
 
-msgid "Press F1 through F4 to select a facility."
-msgstr "Клавиши F1–F4 выбирают предприятие."
-
 msgid "Enter a valid price with at most two decimal places."
 msgstr "Введите допустимую цену с точностью до двух знаков после запятой."
 
 #, python-format
 msgid "Net profit $%s / $%s"
 msgstr "Чистая прибыль $%s из $%s"
+
+msgid "Expand"
+msgstr "Расширить"
+
+msgid "Open a chair factory"
+msgstr "Открыть фабрику стульев"
+
+msgid "Build"
+msgstr "Построить"
+
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "Build a two-line chair factory and a store serving the same regional market."
+msgstr "Постройте фабрику стульев с двумя линиями и магазин для того же регионального рынка."
+
+#, python-format
+msgid "Construction $%s · Cash after construction $%s"
+msgstr "Строительство $%s · Остаток после строительства $%s"
+
+#, python-format
+msgid "Keep at least $%s in cash to build."
+msgstr "После строительства должно остаться не менее $%s."
+
+msgid "The factory could not be built."
+msgstr "Не удалось построить фабрику."
+
+msgid "The new chair factory and store are open."
+msgstr "Новая фабрика стульев и магазин открыты."
+
+msgid "Expansion site"
+msgstr "Участок под застройку"
+
+msgid "Second chair factory"
+msgstr "Вторая фабрика стульев"
+
+msgid "Second furniture store"
+msgstr "Второй мебельный магазин"
+
+msgid "Press F1 through F6 to select an open facility."
+msgstr "Нажмите F1–F6, чтобы выбрать открытое предприятие."
+
+msgid "Production line"
+msgstr "Производственная линия"
+
+msgid "Product to price"
+msgstr "Товар для установки цены"
+
+msgid "Add table line"
+msgstr "Добавить линию столов"
+
+msgid "Tables use beams from this factory and sell at the downtown store."
+msgstr "Для столов нужны балки с этой фабрики. Столы продаются в магазине в центре города."
+
+msgid "The table line could not be added."
+msgstr "Не удалось добавить линию столов."
+
+msgid "The table line is open. Set its selling price at the downtown store."
+msgstr "Линия столов открыта. Установите розничную цену в магазине в центре города."
+
+msgid "Tables"
+msgstr "Столы"
+
+msgid "Assemble table"
+msgstr "Сборка стола"
+
+msgid "Table production"
+msgstr "Производство столов"
+
+#, python-format
+msgid "Tick %s · Cash $%s · Furniture sold %s"
+msgstr "Такт %s · Наличные $%s · Продано мебели %s"
+
+msgid "Factory inventory"
+msgstr "Склад фабрики"
+
+msgid "Buy Beams"
+msgstr "Закупка балок"
+
+msgid "Buy Textile"
+msgstr "Закупка ткани"
+
+msgid "Chair line 1"
+msgstr "Линия стульев 1"
+
+msgid "Chair line 2"
+msgstr "Линия стульев 2"
+
+msgid "Retail chair stock"
+msgstr "Розничный запас стульев"
+
+msgid "Supply company store"
+msgstr "Поставка в магазин компании"
+
+msgid "Chair retail sales"
+msgstr "Розничная продажа стульев"
+
+msgid "Retail furniture inventory"
+msgstr "Розничный склад мебели"
+
+msgid "Local furniture sales"
+msgstr "Местная продажа мебели"

@@ -118,6 +118,20 @@ func _exercise() -> void:
 		var margin: MarginContainer = app.base.get_parent().get_child(1)
 		_check(margin.get_combined_minimum_size().x <= viewport_size.x, "HUD fits %s" % viewport_size)
 		_check(title.get_line_count() == 1, "game title fits on one line at %s" % viewport_size)
+		app.expand_button.pressed.emit()
+		await process_frame
+		await process_frame
+		_check(app.expand_dialog.visible and app.expand_dialog.size.x <= viewport_size.x
+			and app.expand_dialog.size.y <= viewport_size.y,
+			"construction dialog fits %s" % viewport_size)
+		var confirm: Button = app.expand_dialog.get_ok_button()
+		_check(confirm.get_global_rect().end.y <= app.expand_dialog.size.y,
+			"construction confirmation is inside the dialog at %s" % viewport_size)
+		_check(app.expand_dialog.is_layout_rtl() == (expected_locale in ["ar", "he"]),
+			"construction dialog follows locale direction")
+		app.expand_dialog.get_cancel_button().pressed.emit()
+		await process_frame
+		_check(not app.expand_dialog.visible, "cancel closes the construction dialog")
 		if app.navigation.visible:
 			app._show_compact(false)
 			_check(app.map.visible and not app.inspector.visible, "compact map can be shown solo")
@@ -129,6 +143,7 @@ func _exercise() -> void:
 		_check(app.base.color == tokens.surface, "workbench uses Plainroot semantic surfaces")
 		var emblem: Texture2D = app.DARK_EMBLEM if dark else app.LIGHT_EMBLEM
 		_check(app.hud_emblem.texture == emblem, "HUD emblem follows the Plainroot theme")
+	_exercise_growth(app, trace)
 	var image_path := OS.get_environment("DASCAPITAL_SMOKE_SCREENSHOT")
 	if not image_path.is_empty():
 		await RenderingServer.frame_post_draw
@@ -136,6 +151,87 @@ func _exercise() -> void:
 	if failures == 0:
 		print("DasCapital smoke passed (%s)." % expected_locale)
 	quit(1 if failures else 0)
+
+
+func _exercise_growth(app: Control, trace: PackedStringArray) -> void:
+	var simulation: DasCapitalSimulation = app.simulation
+	var baseline := simulation.save_state()
+	var baseline_hash := simulation.state_hash()
+	var initial: Dictionary = simulation.snapshot()
+	_check(app.expand_button.visible and app.map.vacant_labels[5].visible, "expansion has a vacant site")
+	app.expand_button.pressed.emit()
+	_check(app.construction_recipe.item_count == 3 and not app.expand_dialog.get_ok_button().disabled,
+		"construction lists the chair recipes and permits an affordable build")
+	_check(simulation.state_hash() == baseline_hash, "opening the quote does not spend cash")
+	app.snapshot.companies[0].cash = initial.construction_cost
+	app._update_expansion_quote()
+	_check(app.expand_dialog.get_ok_button().disabled, "construction requires the cash reserve")
+	app.snapshot.companies[0].cash = initial.companies[0].cash
+	app._update_expansion_quote()
+	var recipe: int = app.construction_recipe.get_selected_id()
+	app.expand_dialog.get_ok_button().pressed.emit()
+	_check(app.facility_id == 5 and app.map.markers.size() == 6 and not app.map.vacant_labels[5].visible,
+		"building opens and selects the new factory and store")
+	_check(app.snapshot.companies[0].cash == initial.companies[0].cash - initial.construction_cost,
+		"construction charges its quoted price once")
+	_check(not app.expand_button.visible and simulation.build_chair_factory(recipe) == 0,
+		"the occupied site cannot be built twice")
+	if initial.tick > 100:
+		trace.append("tick %d" % (initial.tick - 100))
+	trace.append("build 1 %d" % recipe)
+	_compare_cli(trace, simulation.state_hash())
+
+	_check(app.line_picker.item_count == 2, "the expansion has two separately selectable production lines")
+	app.line_picker.select(1)
+	app.line_picker.item_selected.emit(1)
+	var second_line: int = app.recipe_module
+	app.line_toggle.pressed.emit()
+	_check(not app.line_enabled, "the selected line can be paused independently")
+	app.line_picker.select(0)
+	app.line_picker.item_selected.emit(0)
+	_check(app.line_enabled and app.recipe_module != second_line, "the other line remains running")
+	app._select_facility(6)
+	_check(app.trade_group.visible, "the new store can set its chair price")
+	app.step_button.pressed.emit()
+	_check(app.snapshot.shipments.any(func(row: Dictionary) -> bool: return row.destination == 5),
+		"the new factory receives market deliveries")
+
+	app._select_facility(3)
+	app.table_button.pressed.emit()
+	_check(app.snapshot.tables_available and app.line_picker.item_count == 2 and app.line_enabled,
+		"the added table line opens alongside chairs and is selected")
+	_check(simulation.add_table_line() == 0, "the table line cannot be added twice")
+	app._select_facility(4)
+	_check(app.offer_picker.item_count == 2, "the downtown store offers both products")
+	app.offer_picker.select(1)
+	app.offer_picker.item_selected.emit(1)
+	_check(app._price_cents(app.price_field.text) == 240, "tables display their own price")
+	app.price_field.text = "2.75"
+	app.price_apply.pressed.emit()
+	var sales: Dictionary = app._facility().modules[1]
+	_check(sales.offers[0].price == 125 and sales.offers[1].price == 275,
+		"editing tables preserves the chair price")
+
+	var expanded := simulation.save_state()
+	var expanded_hash := simulation.state_hash()
+	app._select_facility(6)
+	_write_save(app.SAVE_PATH, baseline)
+	app._load()
+	_check(simulation.state_hash() == baseline_hash and app.map.markers.size() == 4
+		and app.map.vacant_labels[5].visible and app.facility_id == 1, "loading the original layout clears expansion sites")
+	_write_save(app.SAVE_PATH, expanded)
+	app._load()
+	_check(simulation.state_hash() == expanded_hash and app.map.markers.size() == 6
+		and app.snapshot.tables_available, "loading restores both buildings, table production and prices")
+	app._select_facility(4)
+
+
+func _write_save(path: String, document: String) -> void:
+	var file := FileAccess.open(path, FileAccess.WRITE)
+	_check(file != null, "test can replace its isolated save")
+	if file != null:
+		file.store_string(document)
+		file.close()
 
 
 func _compare_cli(commands: PackedStringArray, expected: String) -> void:

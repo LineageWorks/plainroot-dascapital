@@ -287,12 +287,111 @@ msgstr "Durchsatzgrenze erreicht"
 msgid "Unknown"
 msgstr "Unbekannt"
 
-msgid "Press F1 through F4 to select a facility."
-msgstr "Wähle einen Betrieb mit F1 bis F4."
-
 msgid "Enter a valid price with at most two decimal places."
 msgstr "Gib einen gültigen Preis mit höchstens zwei Nachkommastellen ein."
 
 #, python-format
 msgid "Net profit $%s / $%s"
 msgstr "Nettogewinn %s $ von %s $"
+
+msgid "Expand"
+msgstr "Erweitern"
+
+msgid "Open a chair factory"
+msgstr "Stuhlfabrik eröffnen"
+
+msgid "Build"
+msgstr "Bauen"
+
+msgid "Cancel"
+msgstr "Abbrechen"
+
+msgid "Build a two-line chair factory and a store serving the same regional market."
+msgstr "Eine Stuhlfabrik mit zwei Produktionslinien und ein Geschäft für denselben regionalen Markt bauen."
+
+#, python-format
+msgid "Construction $%s · Cash after construction $%s"
+msgstr "Baukosten $%s · Kassenbestand nach dem Bau $%s"
+
+#, python-format
+msgid "Keep at least $%s in cash to build."
+msgstr "Nach dem Bau müssen mindestens $%s verfügbar bleiben."
+
+msgid "The factory could not be built."
+msgstr "Die Fabrik konnte nicht gebaut werden."
+
+msgid "The new chair factory and store are open."
+msgstr "Die neue Stuhlfabrik und das Geschäft sind eröffnet."
+
+msgid "Expansion site"
+msgstr "Erweiterungsfläche"
+
+msgid "Second chair factory"
+msgstr "Zweite Stuhlfabrik"
+
+msgid "Second furniture store"
+msgstr "Zweites Möbelhaus"
+
+msgid "Press F1 through F6 to select an open facility."
+msgstr "Mit F1 bis F6 einen eröffneten Betrieb auswählen."
+
+msgid "Production line"
+msgstr "Produktionslinie"
+
+msgid "Product to price"
+msgstr "Produkt für die Preisfestlegung"
+
+msgid "Add table line"
+msgstr "Tischproduktion hinzufügen"
+
+msgid "Tables use beams from this factory and sell at the downtown store."
+msgstr "Für Tische werden Balken aus dieser Fabrik verwendet. Verkauft werden sie im Geschäft im Stadtzentrum."
+
+msgid "The table line could not be added."
+msgstr "Die Tischproduktion konnte nicht hinzugefügt werden."
+
+msgid "The table line is open. Set its selling price at the downtown store."
+msgstr "Die Tischproduktion läuft. Den Verkaufspreis im Geschäft im Stadtzentrum festlegen."
+
+msgid "Tables"
+msgstr "Tische"
+
+msgid "Assemble table"
+msgstr "Tisch montieren"
+
+msgid "Table production"
+msgstr "Tischproduktion"
+
+#, python-format
+msgid "Tick %s · Cash $%s · Furniture sold %s"
+msgstr "Schritt %s · Kassenbestand $%s · Möbel verkauft %s"
+
+msgid "Factory inventory"
+msgstr "Fabriklager"
+
+msgid "Buy Beams"
+msgstr "Balken kaufen"
+
+msgid "Buy Textile"
+msgstr "Textilien kaufen"
+
+msgid "Chair line 1"
+msgstr "Stuhlproduktion 1"
+
+msgid "Chair line 2"
+msgstr "Stuhlproduktion 2"
+
+msgid "Retail chair stock"
+msgstr "Stuhlbestand im Verkauf"
+
+msgid "Supply company store"
+msgstr "Firmengeschäft beliefern"
+
+msgid "Chair retail sales"
+msgstr "Stuhleinzelhandel"
+
+msgid "Retail furniture inventory"
+msgstr "Möbelbestand im Verkauf"
+
+msgid "Local furniture sales"
+msgstr "Lokaler Möbelverkauf"

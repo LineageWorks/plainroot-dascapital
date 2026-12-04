@@ -18,6 +18,10 @@ using namespace godot;
 
 constexpr int kMaxSteps = 100;
 constexpr int kMaxSaveBytes = 8 * 1024 * 1024;
+constexpr sim::FactoryId kFurnitureFactory = 3;
+constexpr sim::FactoryId kFurnitureStore = 4;
+constexpr sim::FactoryId kExpansionFactory = 5;
+constexpr sim::FactoryId kExpansionStore = 6;
 
 String text(std::string_view value)
 {
@@ -92,8 +96,33 @@ public:
 
     bool set_price(int64_t module, int64_t product, int64_t price)
     {
-        return valid_id(module) && product >= 0 && product <= static_cast<int>(sim::Product::FrozenFish) &&
+        return valid_id(module) && product >= 0 && product <= static_cast<int>(sim::Product::Tables) &&
             simulation_.set_sale_price(static_cast<sim::ModuleId>(module), static_cast<sim::Product>(product), price);
+    }
+
+    int64_t build_chair_factory(int64_t recipe)
+    {
+        if (!valid_id(recipe) || simulation_.factories().size() != kFurnitureStore) return 0;
+        const auto company = simulation_.factory(kFurnitureFactory).owner;
+        const auto built = simulation_.build_chair_factory(company, static_cast<sim::RecipeId>(recipe));
+        return built ? built->first : 0;
+    }
+
+    int64_t add_table_line()
+    {
+        sim::ModuleId transfer = 0;
+        sim::ModuleId retail = 0;
+        for (const auto id : simulation_.factory(kFurnitureFactory).modules) {
+            const auto& module = simulation_.module(id);
+            if (module.internal_transfer && module.internal_transfer->target_stock.count(sim::Product::Chairs))
+                transfer = id;
+        }
+        for (const auto id : simulation_.factory(kFurnitureStore).modules) {
+            const auto& module = simulation_.module(id);
+            if (module.type == sim::ModuleType::B2CSale && module.sale_offers.count(sim::Product::Chairs))
+                retail = id;
+        }
+        return simulation_.add_table_line(transfer, retail).value_or(0);
     }
 
     bool set_recipe(int64_t module, int64_t recipe)
@@ -126,10 +155,20 @@ public:
             auto restored = sim::Simulation::load(stream);
             if (restored.tick() > static_cast<sim::Tick>(std::numeric_limits<int64_t>::max())) return false;
             const auto layout = sim::Simulation::make_furniture_scenario();
-            if (restored.factories().size() != layout.factories().size()) return false;
+            const auto count = restored.factories().size();
+            if (count != kFurnitureStore && count != kExpansionStore) return false;
+            if (restored.companies().size() != layout.companies().size()) return false;
             for (const auto& [id, factory] : layout.factories()) {
                 const auto entry = restored.factories().find(id);
-                if (entry == restored.factories().end() || entry->second.name != factory.name) return false;
+                if (entry == restored.factories().end() || entry->second.name != factory.name ||
+                    entry->second.owner != factory.owner) return false;
+            }
+            if (count == kExpansionStore) {
+                const auto owner = layout.factory(kFurnitureFactory).owner;
+                for (const auto id : {kExpansionFactory, kExpansionStore}) {
+                    const auto entry = restored.factories().find(id);
+                    if (entry == restored.factories().end() || entry->second.owner != owner) return false;
+                }
             }
             simulation_ = std::move(restored);
             return true;
@@ -147,6 +186,11 @@ public:
         frame["cents_per_dollar"] = sim::kCentsPerDollar;
         frame["max_price"] = sim::kMaxMarketPrice;
         frame["profit_target"] = simulation_.profit_target();
+        frame["expansion_site_empty"] = simulation_.factories().size() == kFurnitureStore;
+        frame["construction_cost"] = sim::kFactoryConstructionCost;
+        frame["minimum_cash_reserve"] = sim::kFactoryMinimumCashReserve;
+        frame["tables_available"] =
+            simulation_.market_demand_rules().count({sim::SaleChannel::B2C, sim::Product::Tables}) != 0;
 
         Array companies;
         for (const auto& [id, company] : simulation_.companies()) {
@@ -180,6 +224,7 @@ public:
             Array products;
             for (const auto& output : recipe.outputs) products.push_back(static_cast<int>(output.first));
             item["products"] = products;
+            item["makes_chairs"] = recipe.outputs.size() == 1 && recipe.outputs.count(sim::Product::Chairs) != 0;
             recipes.push_back(item);
         }
         frame["recipes"] = recipes;
@@ -207,6 +252,8 @@ protected:
         ClassDB::bind_method(D_METHOD("reset"), &DasCapitalSimulation::reset);
         ClassDB::bind_method(D_METHOD("advance", "steps"), &DasCapitalSimulation::advance);
         ClassDB::bind_method(D_METHOD("set_price", "module", "product", "price"), &DasCapitalSimulation::set_price);
+        ClassDB::bind_method(D_METHOD("build_chair_factory", "recipe"), &DasCapitalSimulation::build_chair_factory);
+        ClassDB::bind_method(D_METHOD("add_table_line"), &DasCapitalSimulation::add_table_line);
         ClassDB::bind_method(D_METHOD("set_recipe", "module", "recipe"), &DasCapitalSimulation::set_recipe);
         ClassDB::bind_method(D_METHOD("set_module_enabled", "module", "enabled"), &DasCapitalSimulation::set_module_enabled);
         ClassDB::bind_method(D_METHOD("snapshot"), &DasCapitalSimulation::snapshot);

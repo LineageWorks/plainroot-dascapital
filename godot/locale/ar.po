@@ -287,12 +287,111 @@ msgstr "تم بلوغ حدّ المناولة"
 msgid "Unknown"
 msgstr "غير معروف"
 
-msgid "Press F1 through F4 to select a facility."
-msgstr "اضغط مفاتيح F1 إلى F4 لاختيار منشأة."
-
 msgid "Enter a valid price with at most two decimal places."
 msgstr "أدخل سعرًا صالحًا بما لا يزيد على منزلتين عشريتين."
 
 #, python-format
 msgid "Net profit $%s / $%s"
 msgstr "صافي الربح %s دولار من %s دولار"
+
+msgid "Expand"
+msgstr "توسيع"
+
+msgid "Open a chair factory"
+msgstr "افتتاح مصنع كراسٍ"
+
+msgid "Build"
+msgstr "بناء"
+
+msgid "Cancel"
+msgstr "إلغاء"
+
+msgid "Build a two-line chair factory and a store serving the same regional market."
+msgstr "أنشئ مصنع كراسٍ بخطّي إنتاج ومتجرًا يخدم السوق الإقليمية نفسها."
+
+#, python-format
+msgid "Construction $%s · Cash after construction $%s"
+msgstr "تكلفة البناء $%s · النقد المتبقي بعد البناء $%s"
+
+#, python-format
+msgid "Keep at least $%s in cash to build."
+msgstr "يجب أن يبقى معك ما لا يقل عن $%s نقدًا بعد البناء."
+
+msgid "The factory could not be built."
+msgstr "تعذّر بناء المصنع."
+
+msgid "The new chair factory and store are open."
+msgstr "افتُتح مصنع الكراسي الجديد والمتجر."
+
+msgid "Expansion site"
+msgstr "موقع التوسعة"
+
+msgid "Second chair factory"
+msgstr "مصنع الكراسي الثاني"
+
+msgid "Second furniture store"
+msgstr "متجر الأثاث الثاني"
+
+msgid "Press F1 through F6 to select an open facility."
+msgstr "اضغط من F1 إلى F6 لاختيار منشأة مفتوحة."
+
+msgid "Production line"
+msgstr "خط الإنتاج"
+
+msgid "Product to price"
+msgstr "المنتج المراد تسعيره"
+
+msgid "Add table line"
+msgstr "إضافة خط لإنتاج الطاولات"
+
+msgid "Tables use beams from this factory and sell at the downtown store."
+msgstr "تُصنع الطاولات من عوارض هذا المصنع وتُباع في متجر وسط المدينة."
+
+msgid "The table line could not be added."
+msgstr "تعذّرت إضافة خط إنتاج الطاولات."
+
+msgid "The table line is open. Set its selling price at the downtown store."
+msgstr "افتُتح خط إنتاج الطاولات. حدّد سعر بيعها في متجر وسط المدينة."
+
+msgid "Tables"
+msgstr "طاولات"
+
+msgid "Assemble table"
+msgstr "تجميع طاولة"
+
+msgid "Table production"
+msgstr "إنتاج الطاولات"
+
+#, python-format
+msgid "Tick %s · Cash $%s · Furniture sold %s"
+msgstr "الدورة %s · النقد $%s · الأثاث المباع %s"
+
+msgid "Factory inventory"
+msgstr "مخزون المصنع"
+
+msgid "Buy Beams"
+msgstr "شراء العوارض"
+
+msgid "Buy Textile"
+msgstr "شراء النسيج"
+
+msgid "Chair line 1"
+msgstr "خط الكراسي 1"
+
+msgid "Chair line 2"
+msgstr "خط الكراسي 2"
+
+msgid "Retail chair stock"
+msgstr "مخزون الكراسي في المتجر"
+
+msgid "Supply company store"
+msgstr "إمداد متجر الشركة"
+
+msgid "Chair retail sales"
+msgstr "بيع الكراسي بالتجزئة"
+
+msgid "Retail furniture inventory"
+msgstr "مخزون الأثاث في المتجر"
+
+msgid "Local furniture sales"
+msgstr "مبيعات الأثاث المحلية"

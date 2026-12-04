@@ -287,12 +287,111 @@ msgstr "מגבלת תפוקה"
 msgid "Unknown"
 msgstr "לא ידוע"
 
-msgid "Press F1 through F4 to select a facility."
-msgstr "אפשר לבחור מתקן באמצעות המקשים F1 עד F4."
-
 msgid "Enter a valid price with at most two decimal places."
 msgstr "יש להזין מחיר תקין עם עד שתי ספרות אחרי הנקודה."
 
 #, python-format
 msgid "Net profit $%s / $%s"
 msgstr "רווח נקי %s דולר מתוך %s דולר"
+
+msgid "Expand"
+msgstr "הרחבה"
+
+msgid "Open a chair factory"
+msgstr "פתיחת מפעל כיסאות"
+
+msgid "Build"
+msgstr "בנייה"
+
+msgid "Cancel"
+msgstr "ביטול"
+
+msgid "Build a two-line chair factory and a store serving the same regional market."
+msgstr "הקימו מפעל כיסאות עם שני קווי ייצור וחנות שתשרת את אותו שוק אזורי."
+
+#, python-format
+msgid "Construction $%s · Cash after construction $%s"
+msgstr "עלות הבנייה $%s · מזומן לאחר הבנייה $%s"
+
+#, python-format
+msgid "Keep at least $%s in cash to build."
+msgstr "לאחר הבנייה חייבים להישאר לפחות $%s במזומן."
+
+msgid "The factory could not be built."
+msgstr "לא ניתן היה לבנות את המפעל."
+
+msgid "The new chair factory and store are open."
+msgstr "מפעל הכיסאות החדש והחנות נפתחו."
+
+msgid "Expansion site"
+msgstr "מגרש להרחבה"
+
+msgid "Second chair factory"
+msgstr "מפעל הכיסאות השני"
+
+msgid "Second furniture store"
+msgstr "חנות הרהיטים השנייה"
+
+msgid "Press F1 through F6 to select an open facility."
+msgstr "הקישו על F1 עד F6 כדי לבחור מתקן פתוח."
+
+msgid "Production line"
+msgstr "קו ייצור"
+
+msgid "Product to price"
+msgstr "מוצר לקביעת מחיר"
+
+msgid "Add table line"
+msgstr "הוספת קו לייצור שולחנות"
+
+msgid "Tables use beams from this factory and sell at the downtown store."
+msgstr "השולחנות מיוצרים מקורות המפעל ונמכרים בחנות במרכז העיר."
+
+msgid "The table line could not be added."
+msgstr "לא ניתן היה להוסיף את קו ייצור השולחנות."
+
+msgid "The table line is open. Set its selling price at the downtown store."
+msgstr "קו ייצור השולחנות נפתח. קבעו את מחיר המכירה בחנות במרכז העיר."
+
+msgid "Tables"
+msgstr "שולחנות"
+
+msgid "Assemble table"
+msgstr "הרכבת שולחן"
+
+msgid "Table production"
+msgstr "ייצור שולחנות"
+
+#, python-format
+msgid "Tick %s · Cash $%s · Furniture sold %s"
+msgstr "מחזור %s · מזומן $%s · רהיטים שנמכרו %s"
+
+msgid "Factory inventory"
+msgstr "מלאי המפעל"
+
+msgid "Buy Beams"
+msgstr "רכישת קורות"
+
+msgid "Buy Textile"
+msgstr "רכישת בד"
+
+msgid "Chair line 1"
+msgstr "קו כיסאות 1"
+
+msgid "Chair line 2"
+msgstr "קו כיסאות 2"
+
+msgid "Retail chair stock"
+msgstr "מלאי כיסאות בחנות"
+
+msgid "Supply company store"
+msgstr "אספקה לחנות החברה"
+
+msgid "Chair retail sales"
+msgstr "מכירת כיסאות קמעונאית"
+
+msgid "Retail furniture inventory"
+msgstr "מלאי רהיטים בחנות"
+
+msgid "Local furniture sales"
+msgstr "מכירת רהיטים מקומית"
