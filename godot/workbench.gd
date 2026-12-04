@@ -604,6 +604,8 @@ func _apply_theme(tokens: Dictionary) -> void:
 	var ui := Theme.new()
 	ui.default_font_size = 16
 	ui.set_color("font_color", "Label", tokens.on_surface)
+	for state in ["font_color", "font_hover_color", "font_focus_color", "font_pressed_color"]:
+		ui.set_color(state, "OptionButton", tokens.on_surface)
 	ui.set_type_variation(&"PrimaryButton", &"Button")
 	for kind in [&"Button", &"PrimaryButton"]:
 		var primary: bool = kind == &"PrimaryButton"
