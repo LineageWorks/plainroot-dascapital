@@ -85,6 +85,7 @@ func _build_ui() -> void:
 	hud_emblem.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	identity.add_child(hud_emblem)
 	var title := _label(identity, tr("DasCapital"), 26)
+	title.autowrap_mode = TextServer.AUTOWRAP_OFF
 	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	run_button = _button(header, tr("Run"), _toggle_running, true)
 	step_button = _button(header, tr("Step"), _step_once)

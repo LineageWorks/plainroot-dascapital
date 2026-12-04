@@ -108,6 +108,7 @@ func _exercise() -> void:
 	var paused_at: int = simulation.snapshot().tick
 	await create_timer(0.16).timeout
 	_check(not app.playing and simulation.snapshot().tick == paused_at, "pause stops the clock")
+	var title: Label = app.hud_emblem.get_parent().get_child(app.hud_emblem.get_index() + 1)
 	for viewport_size in [Vector2(390, 844), Vector2(768, 1024), Vector2(1366, 768)]:
 		root.size = Vector2i(viewport_size)
 		await process_frame
@@ -116,6 +117,7 @@ func _exercise() -> void:
 		_check(app.navigation.visible == (viewport_size.x < app.WIDE_WIDTH), "HUD reflows for %s" % viewport_size)
 		var margin: MarginContainer = app.base.get_parent().get_child(1)
 		_check(margin.get_combined_minimum_size().x <= viewport_size.x, "HUD fits %s" % viewport_size)
+		_check(title.get_line_count() == 1, "game title fits on one line at %s" % viewport_size)
 		if app.navigation.visible:
 			app._show_compact(false)
 			_check(app.map.visible and not app.inspector.visible, "compact map can be shown solo")
