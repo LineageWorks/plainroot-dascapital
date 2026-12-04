@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=DasCapital
+Exec=plainroot-dascapital
+Icon=plainroot-dascapital
+StartupWMClass=DasCapital
+Terminal=false
+Categories=Game;Simulation;

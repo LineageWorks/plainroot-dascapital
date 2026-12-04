@@ -16,6 +16,8 @@ func _exercise() -> void:
 	root.add_child(app)
 	await process_frame
 	var expected_locale := TranslationServer.get_locale().get_slice("_", 0)
+	var launcher := load(ProjectSettings.get_setting("application/config/icon")) as Texture2D
+	_check(launcher != null and launcher.get_size() == Vector2(256, 256), "approved launcher icon is available")
 	_check(app.is_layout_rtl() == (expected_locale in ["ar", "he"]), "locale determines HUD direction")
 	var translations := {"de": "Sägewerk", "ru": "Лесопилка", "ar": "منشرة الأخشاب", "he": "מנסרה"}
 	_check(app._facility_name(1) == translations.get(expected_locale, "Timber works"), "localized facility names")
@@ -123,6 +125,8 @@ func _exercise() -> void:
 		var tokens: Dictionary = app.theme_source.get_tokens(dark)
 		app._apply_theme(tokens)
 		_check(app.base.color == tokens.surface, "workbench uses Plainroot semantic surfaces")
+		var emblem: Texture2D = app.DARK_EMBLEM if dark else app.LIGHT_EMBLEM
+		_check(app.hud_emblem.texture == emblem, "HUD emblem follows the Plainroot theme")
 	var image_path := OS.get_environment("DASCAPITAL_SMOKE_SCREENSHOT")
 	if not image_path.is_empty():
 		await RenderingServer.frame_post_draw

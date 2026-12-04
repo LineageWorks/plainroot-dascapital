@@ -1,6 +1,8 @@
 extends Control
 
 const Region = preload("res://region.gd")
+const DARK_EMBLEM := preload("res://assets/identity/emblem_dark.svg")
+const LIGHT_EMBLEM := preload("res://assets/identity/emblem_light.svg")
 const SAVE_PATH := "user://furniture.save"
 const SAVE_LIMIT := 8 * 1024 * 1024
 const TICK_SECONDS := 0.48
@@ -24,6 +26,7 @@ var inspector: PanelContainer
 var facility_picker: OptionButton
 var shipment_picker: OptionButton
 var shipment_note: Label
+var hud_emblem: TextureRect
 var summary: Label
 var profit_summary: Label
 var stock_note: Label
@@ -72,8 +75,17 @@ func _build_ui() -> void:
 	frame.add_child(content)
 	var header := HFlowContainer.new()
 	content.add_child(header)
-	var title := _label(header, tr("DasCapital"), 26)
-	title.size_flags_horizontal = SIZE_EXPAND_FILL
+	var identity := HBoxContainer.new()
+	identity.size_flags_horizontal = SIZE_EXPAND_FILL
+	header.add_child(identity)
+	hud_emblem = TextureRect.new()
+	hud_emblem.custom_minimum_size = Vector2(30, 30)
+	hud_emblem.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	hud_emblem.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	hud_emblem.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	identity.add_child(hud_emblem)
+	var title := _label(identity, tr("DasCapital"), 26)
+	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	run_button = _button(header, tr("Run"), _toggle_running, true)
 	step_button = _button(header, tr("Step"), _step_once)
 	speed_picker = OptionButton.new()
@@ -480,6 +492,7 @@ func _apply_theme(tokens: Dictionary) -> void:
 	for edge in ["left", "right", "top", "bottom"]:
 		ui.set_constant("margin_" + edge, "MarginContainer", tokens.space_3)
 	base.color = tokens.surface
+	hud_emblem.texture = DARK_EMBLEM if tokens.dark else LIGHT_EMBLEM
 	map.set_accent(tokens.primary)
 	theme = ui
 
