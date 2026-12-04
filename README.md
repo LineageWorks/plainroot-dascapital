@@ -2,11 +2,13 @@
 
 DasCapital is a 3D production and market game. The first playable scenario
 connects a timber works, textile mill, chair factory, and furniture store.
-The separate [CapitalismGameCore](../CapitalismGameCore/README.md) checkout owns
+The separate [CapitalismGameCore](https://github.com/LineageWorks/CapitalismGameCore) checkout owns
 the deterministic simulation, its CLI, and the source timber model.
 
-Run these commands from the Games root with the pinned submodules initialized
-and the sibling Plainroot API built.
+[Plainroot Games](https://github.com/LineageWorks/plainroot-games) pins this
+game, CapitalismGameCore, and the shared Godot integration as submodules.
+Run these commands from the Games root with its submodules initialized and
+the sibling Plainroot API built.
 
 ```sh
 just run-dascapital
