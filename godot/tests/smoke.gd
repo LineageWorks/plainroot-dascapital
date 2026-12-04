@@ -144,6 +144,7 @@ func _exercise() -> void:
 		var emblem: Texture2D = app.DARK_EMBLEM if dark else app.LIGHT_EMBLEM
 		_check(app.hud_emblem.texture == emblem, "HUD emblem follows the Plainroot theme")
 	_exercise_growth(app, trace)
+	await _check_steady_world_layout(app)
 	var image_path := OS.get_environment("DASCAPITAL_SMOKE_SCREENSHOT")
 	if not image_path.is_empty():
 		await RenderingServer.frame_post_draw
@@ -151,6 +152,35 @@ func _exercise() -> void:
 	if failures == 0:
 		print("DasCapital smoke passed (%s)." % expected_locale)
 	quit(1 if failures else 0)
+
+
+func _check_steady_world_layout(app: Control) -> void:
+	var original_size := root.size
+	for viewport_size in [Vector2i(1366, 768), Vector2i(1920, 1080)]:
+		root.size = viewport_size
+		await process_frame
+		await process_frame
+		var map_size: Vector2 = app.map.size
+		var camera_size: float = app.map.camera.size
+		var stable := true
+		var tracked_expansion_shipments := false
+		for _tick in range(40):
+			app.step_button.pressed.emit()
+			for shipment: Dictionary in app.snapshot.shipments:
+				if shipment.source == 5 and shipment.destination == 6:
+					tracked_expansion_shipments = true
+					var index: int = app.shipment_picker.get_item_index(shipment.id)
+					app.shipment_picker.select(index)
+					app.shipment_picker.item_selected.emit(index)
+					break
+			await process_frame
+			await process_frame
+			stable = stable and app.map.size == map_size and is_equal_approx(app.map.camera.size, camera_size)
+		_check(tracked_expansion_shipments, "layout test follows the long expansion shipment label")
+		_check(stable, "shipments and their selected labels keep the map and camera stable at %s" % viewport_size)
+	root.size = original_size
+	await process_frame
+	await process_frame
 
 
 func _exercise_growth(app: Control, trace: PackedStringArray) -> void:

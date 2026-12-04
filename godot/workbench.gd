@@ -160,6 +160,7 @@ func _build_inspector() -> void:
 	deck.add_child(inspector)
 	var scroll := ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_RESERVE
 	scroll.follow_focus = true
 	inspector.add_child(scroll)
 	var details := VBoxContainer.new()
@@ -214,6 +215,8 @@ func _build_inspector() -> void:
 	_label(details, tr("Shipments"), 19)
 	shipment_picker = OptionButton.new()
 	shipment_picker.accessibility_name = tr("Follow shipment")
+	shipment_picker.fit_to_longest_item = false
+	shipment_picker.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	shipment_picker.custom_minimum_size.y = 40
 	shipment_picker.item_selected.connect(_follow_shipment)
 	details.add_child(shipment_picker)
