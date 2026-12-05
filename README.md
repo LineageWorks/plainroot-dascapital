@@ -56,3 +56,10 @@ catalogs. Game speed is stored separately from the saved simulation.
 
 [Artwork credits](ARTWORK.md) cover the Plainroot Art identity assets used
 in the app and Linux launcher.
+
+## License
+
+The software is licensed under the [GNU General Public License](LICENSE),
+version 3 or any later version (`GPL-3.0-or-later`).
+Original Plainroot artwork is credited to Lineage Works under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). See [artwork notices](LICENSE.artwork).
