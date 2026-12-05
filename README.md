@@ -44,3 +44,10 @@ displays. Godot owns the map, animation, and HUD. The simulation owns time,
 inventory, decisions, and the save format. The workbench follows the Plainroot
 system theme and uses the game's English, German, Russian, Arabic, and Hebrew
 catalogs. Game speed is stored separately from the saved simulation.
+
+## License
+
+The software is licensed under the [GNU General Public License](LICENSE),
+version 3 or any later version (`GPL-3.0-or-later`).
+Original Plainroot artwork is credited to Lineage Works under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
