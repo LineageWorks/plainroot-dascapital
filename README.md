@@ -29,6 +29,10 @@ uses the pinned Linux Godot editor, export template, and C++ bindings.
   panels show stock, reservations, and active production.
 - Choose a shipment to highlight its truck and route. The inspector shows
   the cargo and expected arrival tick.
+- Open **Production network** or press F7 for the furniture supply view.
+  Dashed routes are configured and solid routes have shipments in transit.
+  Choose a facility to inspect stock space, reservations, active batches,
+  and connected goods. Choose a shipment to highlight it on the map.
 - Enter the store's chair price in dollars. The simulation, CLI commands, and
   save files store whole cents. For example, 1000 cents is $10.00. The company
   starts with $50,000 and wins after earning $1,000,000 in net profit. The HUD

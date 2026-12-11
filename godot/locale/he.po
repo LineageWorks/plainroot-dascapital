@@ -395,3 +395,30 @@ msgstr "מלאי רהיטים בחנות"
 
 msgid "Local furniture sales"
 msgstr "מכירת רהיטים מקומית"
+
+msgid "Production network"
+msgstr "רשת הייצור"
+
+msgid "Dashed routes are configured. Solid routes have shipments in transit."
+msgstr "קווים מקווקווים מציינים מסלולים שהוגדרו. בקווים רציפים יש משלוחים בדרך."
+
+msgid "Shipments in transit"
+msgstr "משלוחים בדרך"
+
+msgid "%s → %s · %s · #%s"
+msgstr "%s ← %s · %s · מס׳ %s"
+
+msgid "%s → %s · %s"
+msgstr "%s ← %s · %s"
+
+msgid "%s · Stock space %s/%s · Reserved %s · Active batches %s"
+msgstr "%s · שטח אחסון %s/%s · שמור %s · אצוות פעילות %s"
+
+msgid "%s (disabled)"
+msgstr "%s (מושבת)"
+
+msgid "No configured routes for this location."
+msgstr "לא הוגדרו מסלולים למיקום הזה."
+
+msgid "Some routes or shipments are outside this view."
+msgstr "חלק מהמסלולים או המשלוחים אינם מוצגים בתצוגה הזו."

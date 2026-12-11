@@ -395,3 +395,30 @@ msgstr "Möbelbestand im Verkauf"
 
 msgid "Local furniture sales"
 msgstr "Lokaler Möbelverkauf"
+
+msgid "Production network"
+msgstr "Produktionsnetz"
+
+msgid "Dashed routes are configured. Solid routes have shipments in transit."
+msgstr "Gestrichelte Routen sind eingerichtet. Auf durchgezogenen Routen sind Lieferungen unterwegs."
+
+msgid "Shipments in transit"
+msgstr "Lieferungen unterwegs"
+
+msgid "%s → %s · %s · #%s"
+msgstr "%s → %s · %s · Nr. %s"
+
+msgid "%s → %s · %s"
+msgstr "%s → %s · %s"
+
+msgid "%s · Stock space %s/%s · Reserved %s · Active batches %s"
+msgstr "%s · Lagerplatz %s/%s · Reserviert %s · Laufende Chargen %s"
+
+msgid "%s (disabled)"
+msgstr "%s (deaktiviert)"
+
+msgid "No configured routes for this location."
+msgstr "Für diesen Standort sind keine Routen eingerichtet."
+
+msgid "Some routes or shipments are outside this view."
+msgstr "Einige Routen oder Lieferungen werden in dieser Ansicht nicht angezeigt."

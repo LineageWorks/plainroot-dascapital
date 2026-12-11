@@ -395,3 +395,30 @@ msgstr "مخزون الأثاث في المتجر"
 
 msgid "Local furniture sales"
 msgstr "مبيعات الأثاث المحلية"
+
+msgid "Production network"
+msgstr "شبكة الإنتاج"
+
+msgid "Dashed routes are configured. Solid routes have shipments in transit."
+msgstr "المسارات المتقطعة مُعدّة مسبقًا. على المسارات المتصلة شحنات في الطريق."
+
+msgid "Shipments in transit"
+msgstr "الشحنات في الطريق"
+
+msgid "%s → %s · %s · #%s"
+msgstr "%s ← %s · %s · رقم %s"
+
+msgid "%s → %s · %s"
+msgstr "%s ← %s · %s"
+
+msgid "%s · Stock space %s/%s · Reserved %s · Active batches %s"
+msgstr "%s · مساحة التخزين %s/%s · المحجوز %s · الدفعات الجارية %s"
+
+msgid "%s (disabled)"
+msgstr "%s (معطّل)"
+
+msgid "No configured routes for this location."
+msgstr "لا توجد مسارات مُعدّة لهذا الموقع."
+
+msgid "Some routes or shipments are outside this view."
+msgstr "بعض المسارات أو الشحنات غير ظاهرة في هذا العرض."

@@ -24,6 +24,7 @@ func _exercise() -> void:
 	_check(app.snapshot.factories.size() == 4 and app.map.markers.size() == 4, "four facilities share stable simulation IDs")
 	_check(app.map.camera.projection == Camera3D.PROJECTION_ORTHOGONAL, "3D region uses an orthographic camera")
 	_check(app.facility_picker.focus_mode != Control.FOCUS_NONE, "keyboard facility selector is focusable")
+	await _exercise_production_network(app)
 
 	var market_point: Vector2 = app.map.camera.unproject_position(Region.SITES[4] + Vector3(0, 2, 0))
 	var press := InputEventMouseButton.new()
@@ -154,6 +155,67 @@ func _exercise() -> void:
 	quit(1 if failures else 0)
 
 
+func _exercise_production_network(app: Control) -> void:
+	var simulation: DasCapitalSimulation = app.simulation
+	var original := simulation.save_state()
+	var first := simulation.production_routes()
+	var route_ids := {}
+	var endpoints := {}
+	for route: Dictionary in first.items:
+		route_ids[route.id] = true
+		endpoints[Vector2i(route.source, route.destination)] = true
+	_check(first.items.size() == 5 and route_ids.size() == 5 and not first.truncated,
+		"configured routes carry stable, unique IDs and exist before any shipment")
+	for edge in [Vector2i(0, 1), Vector2i(0, 2), Vector2i(1, 3), Vector2i(2, 3), Vector2i(3, 4)]:
+		_check(endpoints.has(edge), "the configured furniture route uses authoritative endpoints")
+	_key(root, KEY_F7)
+	await process_frame
+	_check(app.network.visible and not app.map.visible and app.network.facility_buttons.size() == 5,
+		"keyboard opens the production network with one control per location")
+	var button: Button = app.network.facility_buttons[3]
+	button.grab_focus()
+	_check(root.gui_get_focus_owner() == button, "the network facility button receives keyboard focus")
+	_key(root, KEY_ENTER)
+	await process_frame
+	_check(app.facility_id == 3 and app.network.selected_facility == 3 and not app.network.adjacency.text.is_empty(),
+		"keyboard facility selection updates the inspector and textual routes")
+	_check(simulation.save_state() == original, "the network and its facility selection do not modify the save")
+	var expected := simulation.state_hash()
+	app.step_button.pressed.emit()
+	_check(not app.network.shipments.is_empty() and simulation.production_routes() == first,
+		"live shipments have their own IDs and the configured route IDs persist across ticks")
+	var route_hash := simulation.state_hash()
+	var shipment: int = app.network.shipments.keys()[0]
+	app.network.shipment_picker.item_selected.emit(1)
+	_check(app.map.focused_shipment == shipment and app.network.selected_shipment == shipment,
+		"network shipment selection updates the shared map selection")
+	_check(simulation.state_hash() == route_hash, "shipment selection leaves the simulation unchanged")
+	var crowded := simulation.snapshot()
+	var sample: Dictionary = crowded.shipments[0]
+	for index in range(100):
+		var extra := sample.duplicate()
+		extra.id = 1000 + index
+		crowded.shipments.append(extra)
+	app.network.update_network(crowded, first, app._facility_name)
+	_check(app.network.shipments.size() == app.network.SHIPMENT_LIMIT and app.network.has_more,
+		"the production network bounds dense shipment geometry and its selection list")
+	var compact := Vector2i(520, 680)
+	root.size = compact
+	await process_frame
+	await process_frame
+	for node: Button in app.network.facility_buttons.values():
+		_check(Rect2(Vector2.ZERO, app.network.graph.size).grow(1).encloses(node.get_rect()),
+			"the compact network bounds every facility button")
+	_check(simulation.load_state(original) and simulation.state_hash() == expected and simulation.production_routes() == first,
+		"loading the original save restores the same configured route IDs and simulation state")
+	root.size = Vector2i(1366, 768)
+	app._refresh()
+	app._select_facility(1)
+	app._show_map()
+	await process_frame
+	_check(not app.network.visible and app.map.visible, "map remains available after closing the network")
+
+
 func _check_steady_world_layout(app: Control) -> void:
 	var original_size := root.size
 	for viewport_size in [Vector2i(1366, 768), Vector2i(1920, 1080)]:
@@ -187,6 +249,7 @@ func _exercise_growth(app: Control, trace: PackedStringArray) -> void:
 	var simulation: DasCapitalSimulation = app.simulation
 	var baseline := simulation.save_state()
 	var baseline_hash := simulation.state_hash()
+	var baseline_routes := simulation.production_routes()
 	var initial: Dictionary = simulation.snapshot()
 	_check(app.expand_button.visible and app.map.vacant_labels[5].visible, "expansion has a vacant site")
 	app.expand_button.pressed.emit()
@@ -206,6 +269,10 @@ func _exercise_growth(app: Control, trace: PackedStringArray) -> void:
 		"construction charges its quoted price once")
 	_check(not app.expand_button.visible and simulation.build_chair_factory(recipe) == 0,
 		"the occupied site cannot be built twice")
+	var expansion_routes := simulation.production_routes()
+	_check(expansion_routes.items.size() == 8 and baseline_routes.items.all(
+		func(route: Dictionary) -> bool: return expansion_routes.items.has(route)),
+		"the expansion adds market and store routes while preserving the original route identities")
 	if initial.tick > 100:
 		trace.append("tick %d" % (initial.tick - 100))
 	trace.append("build 1 %d" % recipe)
@@ -244,15 +311,24 @@ func _exercise_growth(app: Control, trace: PackedStringArray) -> void:
 
 	var expanded := simulation.save_state()
 	var expanded_hash := simulation.state_hash()
+	var expanded_routes := simulation.production_routes()
+	_check(expanded_routes.items.size() == 9, "the same transfer exposes a separate route entry for tables")
 	app._select_facility(6)
+	_key(root, KEY_F7)
+	_check(app.network.facility_buttons.has(6), "the view displays the second store when it exists")
 	_write_save(app.SAVE_PATH, baseline)
 	app._load()
 	_check(simulation.state_hash() == baseline_hash and app.map.markers.size() == 4
 		and app.map.vacant_labels[5].visible and app.facility_id == 1, "loading the original layout clears expansion sites")
+	_check(not app.network.facility_buttons.has(6) and simulation.production_routes() == baseline_routes,
+		"loading the base save removes expansion nodes and restores original routes")
 	_write_save(app.SAVE_PATH, expanded)
 	app._load()
 	_check(simulation.state_hash() == expanded_hash and app.map.markers.size() == 6
 		and app.snapshot.tables_available, "loading restores both buildings, table production and prices")
+	_check(app.network.facility_buttons.has(6) and simulation.production_routes() == expanded_routes,
+		"expanded saves restore the same production network and route identities")
+	app._show_map()
 	app._select_facility(4)
 
 

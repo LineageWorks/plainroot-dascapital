@@ -395,3 +395,30 @@ msgstr "Розничный склад мебели"
 
 msgid "Local furniture sales"
 msgstr "Местная продажа мебели"
+
+msgid "Production network"
+msgstr "Производственная сеть"
+
+msgid "Dashed routes are configured. Solid routes have shipments in transit."
+msgstr "Пунктиром обозначены настроенные маршруты. По сплошным линиям идут поставки."
+
+msgid "Shipments in transit"
+msgstr "Поставки в пути"
+
+msgid "%s → %s · %s · #%s"
+msgstr "%s → %s · %s · № %s"
+
+msgid "%s → %s · %s"
+msgstr "%s → %s · %s"
+
+msgid "%s · Stock space %s/%s · Reserved %s · Active batches %s"
+msgstr "%s · Занято на складе %s/%s · Зарезервировано %s · Партий в работе %s"
+
+msgid "%s (disabled)"
+msgstr "%s (отключено)"
+
+msgid "No configured routes for this location."
+msgstr "Для этого объекта маршруты не настроены."
+
+msgid "Some routes or shipments are outside this view."
+msgstr "Часть маршрутов или поставок не показана."

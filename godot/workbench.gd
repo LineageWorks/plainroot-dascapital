@@ -1,6 +1,7 @@
 extends Control
 
 const Region = preload("res://region.gd")
+const ProductionNetwork = preload("res://production_network.gd")
 const DARK_EMBLEM := preload("res://assets/identity/emblem_dark.svg")
 const LIGHT_EMBLEM := preload("res://assets/identity/emblem_light.svg")
 const SAVE_PATH := "user://furniture.save"
@@ -18,10 +19,13 @@ var playing := false
 var accumulated := 0.0
 var tick_rate := 1
 var compact_inspector := false
+var network_open := false
 var base: ColorRect
 var navigation: HBoxContainer
 var deck: BoxContainer
 var map: Region
+var network: ProductionNetwork
+var network_button: Button
 var inspector: PanelContainer
 var facility_picker: OptionButton
 var shipment_picker: OptionButton
@@ -105,6 +109,8 @@ func _build_ui() -> void:
 	header.add_child(speed_picker)
 	_button(header, tr("Save"), _save)
 	_button(header, tr("Load"), _load)
+	network_button = _button(header, tr("Production network"), _toggle_network)
+	network_button.toggle_mode = true
 	expand_button = _button(header, tr("Expand"), _show_expansion)
 	_build_expansion_dialog()
 	summary = _label(content, "", 16)
@@ -113,7 +119,7 @@ func _build_ui() -> void:
 	status_text.hide()
 	navigation = HBoxContainer.new()
 	content.add_child(navigation)
-	_button(navigation, tr("Map"), _show_compact.bind(false))
+	_button(navigation, tr("Map"), _show_map)
 	_button(navigation, tr("Inspector"), _show_compact.bind(true))
 
 	deck = BoxContainer.new()
@@ -124,6 +130,13 @@ func _build_ui() -> void:
 	map.size_flags_vertical = SIZE_EXPAND_FILL
 	map.facility_picked.connect(_select_facility)
 	deck.add_child(map)
+	network = ProductionNetwork.new()
+	network.size_flags_horizontal = SIZE_EXPAND_FILL
+	network.size_flags_vertical = SIZE_EXPAND_FILL
+	network.facility_selected.connect(func(id: int) -> void: _select_facility(id, false))
+	network.shipment_selected.connect(_select_network_shipment)
+	deck.add_child(network)
+	network.hide()
 	_build_inspector()
 
 
@@ -228,10 +241,29 @@ func _show_compact(show_inspector: bool) -> void:
 	_reflow()
 
 
+func _show_map() -> void:
+	network_open = false
+	network_button.set_pressed_no_signal(false)
+	_show_compact(false)
+
+
+func _toggle_network() -> void:
+	network_open = network_button.button_pressed
+	if network_open:
+		_refresh_network()
+		network.set_facility(facility_id)
+	_show_compact(false)
+	if network_open and network.facility_buttons.has(facility_id):
+		network.facility_buttons[facility_id].grab_focus()
+	else:
+		network_button.grab_focus()
+
+
 func _reflow() -> void:
 	var wide := size.x >= WIDE_WIDTH
 	navigation.visible = not wide
-	map.visible = wide or not compact_inspector
+	map.visible = not network_open and (wide or not compact_inspector)
+	network.visible = network_open and (wide or not compact_inspector)
 	inspector.visible = wide or compact_inspector
 	inspector.custom_minimum_size.x = 365 if wide else 0
 	inspector.size_flags_horizontal = SIZE_SHRINK_END if wide else SIZE_EXPAND_FILL
@@ -251,6 +283,11 @@ func _sync_facility_choices() -> void:
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F7:
+		network_button.set_pressed_no_signal(not network_open)
+		_toggle_network()
+		get_viewport().set_input_as_handled()
+		return
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode >= KEY_F1 and event.keycode <= KEY_F6:
 		if facility_picker.get_item_index(event.keycode - KEY_F1 + 1) < 0:
 			return
@@ -258,11 +295,13 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
-func _select_facility(id: int) -> void:
+func _select_facility(id: int, show_inspector := true) -> void:
 	facility_id = id
 	facility_picker.select(facility_picker.get_item_index(id))
 	_configure_facility()
-	if size.x < WIDE_WIDTH:
+	if network_open:
+		network.set_facility(id)
+	if show_inspector and size.x < WIDE_WIDTH:
 		_show_compact(true)
 
 
@@ -468,6 +507,20 @@ func _refresh() -> void:
 	_refresh_inspector()
 	map.show_shipments(snapshot.shipments)
 	_refresh_shipments()
+	if network_open:
+		_refresh_network()
+
+
+func _refresh_network() -> void:
+	network.update_network(snapshot, simulation.production_routes(), _facility_name)
+	network.set_shipment(map.focused_shipment)
+
+
+func _select_network_shipment(id: int) -> void:
+	var index := shipment_picker.get_item_index(id)
+	if index >= 0:
+		shipment_picker.select(index)
+		_follow_shipment(index)
 
 
 func _refresh_inspector() -> void:
@@ -528,6 +581,8 @@ func _follow_shipment(index: int) -> void:
 				str(row.quantity), tr(row.product), str(row.arrival_tick)]
 			break
 	map.position_shipments(float(snapshot.tick))
+	if network_open:
+		network.set_shipment(map.focused_shipment)
 
 
 func _process(delta: float) -> void:
@@ -639,6 +694,7 @@ func _apply_theme(tokens: Dictionary) -> void:
 	base.color = tokens.surface
 	hud_emblem.texture = DARK_EMBLEM if tokens.dark else LIGHT_EMBLEM
 	map.set_accent(tokens.primary)
+	network.set_colors(tokens)
 	theme = ui
 	expand_dialog.theme = ui
 

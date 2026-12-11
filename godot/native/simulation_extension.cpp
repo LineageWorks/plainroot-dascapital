@@ -18,6 +18,7 @@ using namespace godot;
 
 constexpr int kMaxSteps = 100;
 constexpr int kMaxSaveBytes = 8 * 1024 * 1024;
+constexpr int kMaxProductionRoutes = 96;
 constexpr sim::FactoryId kFurnitureFactory = 3;
 constexpr sim::FactoryId kFurnitureStore = 4;
 constexpr sim::FactoryId kExpansionFactory = 5;
@@ -246,6 +247,44 @@ public:
         return frame;
     }
 
+    Dictionary production_routes() const
+    {
+        Array routes;
+        Dictionary result;
+        const auto add = [&](sim::ModuleId rule, sim::ModuleId origin, sim::ModuleId destination,
+                             sim::Product product, bool enabled) {
+            if (routes.size() >= kMaxProductionRoutes) return false;
+            const auto from = origin ? simulation_.module(origin).factory_id : 0;
+            const auto to = simulation_.module(destination).factory_id;
+            Dictionary route;
+            route["id"] = text(std::to_string(rule) + ":" + std::to_string(origin) + ":" +
+                std::to_string(static_cast<int>(product)));
+            route["source"] = static_cast<int64_t>(from);
+            route["destination"] = static_cast<int64_t>(to);
+            route["product"] = text(sim::product_name(product));
+            route["enabled"] = enabled;
+            routes.push_back(route);
+            return true;
+        };
+        const auto collect = [&]() {
+            for (const auto& [id, module] : simulation_.modules()) {
+                if (const auto& market = module.market_input) {
+                    if (!add(id, 0, market->destination_inventory, market->product, module.enabled)) return false;
+                }
+                if (const auto& transfer = module.internal_transfer) {
+                    for (const auto source : transfer->source_inventories)
+                        for (const auto& [product, count] : transfer->target_stock)
+                            if (count > 0 && !add(id, source, transfer->destination_inventory, product, module.enabled))
+                                return false;
+                }
+            }
+            return true;
+        };
+        result["truncated"] = !collect();
+        result["items"] = routes;
+        return result;
+    }
+
 protected:
     static void _bind_methods()
     {
@@ -257,6 +296,7 @@ protected:
         ClassDB::bind_method(D_METHOD("set_recipe", "module", "recipe"), &DasCapitalSimulation::set_recipe);
         ClassDB::bind_method(D_METHOD("set_module_enabled", "module", "enabled"), &DasCapitalSimulation::set_module_enabled);
         ClassDB::bind_method(D_METHOD("snapshot"), &DasCapitalSimulation::snapshot);
+        ClassDB::bind_method(D_METHOD("production_routes"), &DasCapitalSimulation::production_routes);
         ClassDB::bind_method(D_METHOD("state_hash"), &DasCapitalSimulation::state_hash);
         ClassDB::bind_method(D_METHOD("save_state"), &DasCapitalSimulation::save_state);
         ClassDB::bind_method(D_METHOD("load_state", "document"), &DasCapitalSimulation::load_state);
