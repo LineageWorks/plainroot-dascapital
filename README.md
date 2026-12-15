@@ -55,8 +55,8 @@ uses the pinned Linux Godot editor, export template, and C++ bindings.
 The Godot adapter accepts typed actions and makes copies of the data the UI
 displays. Godot owns the map, animation, and HUD. The simulation owns time,
 inventory, decisions, and the save format. The workbench follows the Plainroot
-system theme and uses the game's English, German, Russian, Arabic, and Hebrew
-catalogs. Game speed is stored separately from the saved simulation.
+system theme and uses the game's English, German, Italian, Russian, Arabic,
+and Hebrew catalogs. Game speed is stored separately from the saved simulation.
 
 [Artwork credits](ARTWORK.md) cover the Plainroot Art identity assets used
 in the app and Linux launcher.

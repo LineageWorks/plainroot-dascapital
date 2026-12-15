@@ -16,7 +16,7 @@ window/size/window_width_override=1200
 window/size/window_height_override=760
 
 [internationalization]
-locale/translations=PackedStringArray("res://locale/de.po", "res://locale/ru.po", "res://locale/ar.po", "res://locale/he.po")
+locale/translations=PackedStringArray("res://locale/de.po", "res://locale/ru.po", "res://locale/ar.po", "res://locale/he.po", "res://locale/it.po")
 
 [rendering]
 renderer/rendering_method="gl_compatibility"

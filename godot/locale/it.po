@@ -1,0 +1,398 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: DasCapital 0.1.0\n"
+"PO-Revision-Date: 2026-12-09 11:26+0200\n"
+"Last-Translator: PlainrootDE contributors\n"
+"Language-Team: Italian\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#, python-format
+msgid "%d in transit"
+msgstr "%d in transito"
+
+#, python-format
+msgid "%s · %s/%s space used · %s reserved"
+msgstr "%s · %s/%s spazio utilizzato · %s riservato"
+
+#, python-format
+msgid "%s · completes at tick %s"
+msgstr "%s · completamento al tick %s"
+
+#, python-format
+msgid "%s × %s"
+msgstr "%s × %s"
+
+#, python-format
+msgid "%s × %s · arrives at tick %s"
+msgstr "%s × %s · arrivo al tick %s"
+
+#, python-format
+msgid "%s — %s"
+msgstr "%s — %s"
+
+#, python-format
+msgid "%s → %s"
+msgstr "%s → %s"
+
+msgid "All shipments"
+msgstr "Tutte le spedizioni"
+
+msgid "Chair factory"
+msgstr "Fabbrica di sedie"
+
+msgid "Could not load the save."
+msgstr "Impossibile caricare il salvataggio."
+
+msgid "Could not save the game."
+msgstr "Impossibile salvare la partita."
+
+msgid "DasCapital"
+msgstr "DasCapital"
+
+msgid "Empty"
+msgstr "Vuoto"
+
+msgid "Facility"
+msgstr "Stabilimento"
+
+msgid "Follow shipment"
+msgstr "Segui spedizione"
+
+msgid "Furniture store"
+msgstr "Negozio di mobili"
+
+msgid "Game loaded."
+msgstr "Partita caricata."
+
+msgid "Game saved."
+msgstr "Partita salvata."
+
+msgid "Inspector"
+msgstr "Ispettore"
+
+msgid "Inventory"
+msgstr "Inventario"
+
+msgid "Load"
+msgstr "Carica"
+
+msgid "Map"
+msgstr "Mappa"
+
+msgid "Operations"
+msgstr "Operazioni"
+
+msgid "Pause"
+msgstr "Pausa"
+
+msgid "Price updated."
+msgstr "Prezzo aggiornato."
+
+msgid "Production recipe"
+msgstr "Ricetta di produzione"
+
+msgid "Profit target met."
+msgstr "Obiettivo di profitto raggiunto."
+
+msgid "Recipe updated."
+msgstr "Ricetta aggiornata."
+
+msgid "Regional market"
+msgstr "Mercato regionale"
+
+msgid "Run"
+msgstr "Esegui"
+
+msgid "Save"
+msgstr "Salva"
+
+msgid "Set price"
+msgstr "Imposta prezzo"
+
+msgid "Set recipe"
+msgstr "Imposta ricetta"
+
+msgid "Shipments"
+msgstr "Spedizioni"
+
+msgid "Simulation speed"
+msgstr "Velocità di simulazione"
+
+msgid "Start line"
+msgstr "Avvia linea"
+
+msgid "Step"
+msgstr "Passo"
+
+msgid "Stop line"
+msgstr "Ferma linea"
+
+msgid "Stop the line and let the current batch finish."
+msgstr "Ferma la linea e attendi il completamento del lotto corrente."
+
+msgid "Textile mill"
+msgstr "Filanda"
+
+msgid "The company could not cover an expense."
+msgstr "L'azienda non è riuscita a coprire una spesa."
+
+msgid "The price could not be changed."
+msgstr "Impossibile modificare il prezzo."
+
+#, python-format
+msgid "Tick %s · Cash $%s · Chairs sold %s"
+msgstr "Turno %s · Cassa $%s · Sedie vendute %s"
+
+msgid "Timber works"
+msgstr "Segheria"
+
+msgid "Unit price ($)"
+msgstr "Prezzo unitario ($)"
+
+msgid "Beam storage"
+msgstr "Deposito travi"
+
+msgid "Log storage"
+msgstr "Deposito tronchi"
+
+msgid "Buy logs"
+msgstr "Acquista tronchi"
+
+msgid "Beam production"
+msgstr "Produzione di travi"
+
+msgid "Wholesale beams"
+msgstr "Vendita all'ingrosso di travi"
+
+msgid "Send beams to Factory C"
+msgstr "Invia travi alla Fabbrica C"
+
+msgid "Textile storage"
+msgstr "Deposito tessuti"
+
+msgid "Cotton storage"
+msgstr "Deposito cotone"
+
+msgid "Buy cotton"
+msgstr "Acquista cotone"
+
+msgid "Textile production"
+msgstr "Produzione tessile"
+
+msgid "Send textile to Factory C"
+msgstr "Invia tessuto alla Fabbrica C"
+
+msgid "Factory C inventory"
+msgstr "Inventario della Fabbrica C"
+
+msgid "Chair production"
+msgstr "Produzione di sedie"
+
+msgid "Supply Downtown Furniture Store"
+msgstr "Fornisci il negozio di mobili del centro"
+
+msgid "Retail chair inventory"
+msgstr "Scorte di sedie al dettaglio"
+
+msgid "Local chair sales"
+msgstr "Vendite locali di sedie"
+
+msgid "Saw beams"
+msgstr "Taglia travi"
+
+msgid "Weave textile"
+msgstr "Tessi tessuto"
+
+msgid "Assemble chair"
+msgstr "Assembla sedia"
+
+msgid "Bulk-cut boards"
+msgstr "Taglia tavole in serie"
+
+msgid "Rapid-cut boards"
+msgstr "Taglia tavole rapidamente"
+
+msgid "Economy chair"
+msgstr "Sedia economica"
+
+msgid "Express chair"
+msgstr "Sedia rapida"
+
+msgid "Logs"
+msgstr "Tronchi"
+
+msgid "Boards"
+msgstr "Tavole"
+
+msgid "Beams"
+msgstr "Travi"
+
+msgid "Cotton"
+msgstr "Cotone"
+
+msgid "Textile"
+msgstr "Tessuto"
+
+msgid "Chairs"
+msgstr "Sedie"
+
+msgid "Milk"
+msgstr "Latte"
+
+msgid "Frozen fish"
+msgstr "Pesce surgelato"
+
+msgid "Ready"
+msgstr "Pronta"
+
+msgid "Disabled"
+msgstr "Disattivata"
+
+msgid "Active batch"
+msgstr "Lotto attivo"
+
+msgid "Missing input"
+msgstr "Input mancante"
+
+msgid "Output storage full"
+msgstr "Deposito prodotti pieno"
+
+msgid "Insufficient cash"
+msgstr "Liquidità insufficiente"
+
+msgid "Cost overflow"
+msgstr "Costo eccessivo"
+
+msgid "No demand"
+msgstr "Nessuna domanda"
+
+msgid "Missing stock"
+msgstr "Scorte mancanti"
+
+msgid "Waiting for delivery"
+msgstr "In attesa della consegna"
+
+msgid "Target stock reached"
+msgstr "Scorte obiettivo raggiunte"
+
+msgid "Destination storage full"
+msgstr "Deposito di destinazione pieno"
+
+msgid "Throughput limit"
+msgstr "Limite di produzione"
+
+msgid "Unknown"
+msgstr "Sconosciuto"
+
+msgid "Enter a valid price with at most two decimal places."
+msgstr "Inserisci un prezzo valido con al massimo due cifre decimali."
+
+#, python-format
+msgid "Net profit $%s / $%s"
+msgstr "Utile netto $%s / $%s"
+
+msgid "Expand"
+msgstr "Espandi"
+
+msgid "Open a chair factory"
+msgstr "Apri una fabbrica di sedie"
+
+msgid "Build"
+msgstr "Compilazione"
+
+msgid "Cancel"
+msgstr "Annulla"
+
+msgid "Build a two-line chair factory and a store serving the same regional market."
+msgstr "Costruisci una fabbrica di sedie con due linee e un negozio che serva lo stesso mercato regionale."
+
+#, python-format
+msgid "Construction $%s · Cash after construction $%s"
+msgstr "Costruzione $%s · Liquidità dopo la costruzione $%s"
+
+#, python-format
+msgid "Keep at least $%s in cash to build."
+msgstr "Mantieni almeno $%s in cassa per costruire."
+
+msgid "The factory could not be built."
+msgstr "Impossibile costruire la fabbrica."
+
+msgid "The new chair factory and store are open."
+msgstr "La nuova fabbrica di sedie e il negozio sono aperti."
+
+msgid "Expansion site"
+msgstr "Sito di espansione"
+
+msgid "Second chair factory"
+msgstr "Seconda fabbrica di sedie"
+
+msgid "Second furniture store"
+msgstr "Secondo negozio di mobili"
+
+msgid "Press F1 through F6 to select an open facility."
+msgstr "Premi da F1 a F6 per selezionare uno stabilimento aperto."
+
+msgid "Production line"
+msgstr "Linea di produzione"
+
+msgid "Product to price"
+msgstr "Prodotto a cui assegnare il prezzo"
+
+msgid "Add table line"
+msgstr "Aggiungi linea di tavoli"
+
+msgid "Tables use beams from this factory and sell at the downtown store."
+msgstr "La linea dei tavoli usa travi di questa fabbrica e li vende nel negozio del centro."
+
+msgid "The table line could not be added."
+msgstr "Impossibile aggiungere la linea dei tavoli."
+
+msgid "The table line is open. Set its selling price at the downtown store."
+msgstr "La linea dei tavoli è aperta. Imposta il prezzo di vendita nel negozio del centro."
+
+msgid "Tables"
+msgstr "Tavoli"
+
+msgid "Assemble table"
+msgstr "Assembla tavolo"
+
+msgid "Table production"
+msgstr "Produzione di tavoli"
+
+#, python-format
+msgid "Tick %s · Cash $%s · Furniture sold %s"
+msgstr "Turno %s · Cassa $%s · Mobili venduti %s"
+
+msgid "Factory inventory"
+msgstr "Inventario dello stabilimento"
+
+msgid "Buy Beams"
+msgstr "Acquista travi"
+
+msgid "Buy Textile"
+msgstr "Acquista tessuto"
+
+msgid "Chair line 1"
+msgstr "Linea sedie 1"
+
+msgid "Chair line 2"
+msgstr "Linea sedie 2"
+
+msgid "Retail chair stock"
+msgstr "Scorte di sedie al dettaglio"
+
+msgid "Supply company store"
+msgstr "Fornisci il negozio aziendale"
+
+msgid "Chair retail sales"
+msgstr "Vendite al dettaglio di sedie"
+
+msgid "Retail furniture inventory"
+msgstr "Scorte di mobili al dettaglio"
+
+msgid "Local furniture sales"
+msgstr "Vendite locali di mobili"
